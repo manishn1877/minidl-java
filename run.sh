@@ -1,4 +1,5 @@
 #!/bin/sh
+# SPDX-License-Identifier: MIT OR Apache-2.0
 # Compile, test, and run the demos. Needs JDK 17+.
 #   - the normal library needs no special flags
 #   - src-vector/ holds the optional SIMD kernels (Java's Vector API, an incubator module);

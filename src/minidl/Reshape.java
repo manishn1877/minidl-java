@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT OR Apache-2.0
 package minidl;
 
 /** Re-cuts the same numbers into rows of `cols` numbers (no copying). Example: (N x T*V) -> (N*T x V). */

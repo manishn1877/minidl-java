@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT OR Apache-2.0
 package minidl;
 
 /** Ways to measure how good a model is. */

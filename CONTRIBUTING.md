@@ -53,6 +53,14 @@ java --add-modules jdk.incubator.vector -cp out minidl.Tests
 
 `docs/handwriting.html` and `docs/camera.html` are generated copies of the `web/` pages (`java -jar dist/minidl-1.5.1.jar site`). Change the page in `web/`, then rebuild the site.
 
+## License of contributions
+
+MiniDL is licensed under **MIT OR Apache-2.0** (see `LICENSE-MIT` and `LICENSE-APACHE`). Unless you explicitly state otherwise, any contribution you intentionally submit for inclusion in MiniDL, as defined in the Apache License 2.0, is dual-licensed as above, without any additional terms or conditions. By opening a pull request you confirm that:
+
+- you wrote the contribution yourself, or you have the right to submit it under these licenses;
+- you did not copy code from a project whose license is incompatible with permissive redistribution (for example GPL or AGPL code); if you adapt code from a permissively licensed project, say so in the pull request so its notice can be added to `THIRD-PARTY-NOTICES.md`;
+- new source files start with `// SPDX-License-Identifier: MIT OR Apache-2.0` (shell scripts: `# SPDX-...`, HTML: `<!-- SPDX-... -->`).
+
 ## Contribution workflow
 
 ```mermaid

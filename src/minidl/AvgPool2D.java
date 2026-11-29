@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT OR Apache-2.0
 package minidl;
 
 /** Average pooling: replace each k x k square by its average. Smoother than max pooling, and its backward needs no extra memory. */

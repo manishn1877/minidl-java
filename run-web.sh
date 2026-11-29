@@ -1,4 +1,5 @@
 #!/bin/sh
+# SPDX-License-Identifier: MIT OR Apache-2.0
 # Handwriting recognition web app. Needs JDK 17+ and trained models.
 #   ./run-web.sh                loads EVERY trained model it finds (emnist-full-cnn.bin, emnist-case-cnn.bin, alnum-cnn.bin, emnist-letters-cnn.bin, mnist-cnn-aug.bin)
 #                               and the page lets you switch between them. It opens with digits+letters if you trained it.

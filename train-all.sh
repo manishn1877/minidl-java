@@ -1,4 +1,5 @@
 #!/bin/sh
+# SPDX-License-Identifier: MIT OR Apache-2.0
 # Downloads the data and trains BOTH models: digits (MNIST) and letters (EMNIST). Needs JDK 17+ and internet.
 # Takes roughly 10 to 30 minutes depending on your laptop. Afterwards:
 #   ./run-web.sh            digits

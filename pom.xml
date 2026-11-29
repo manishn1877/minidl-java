@@ -11,7 +11,11 @@
   <name>MiniDL</name>
   <description>A tiny deep learning library in pure Java: tensors, backprop, CNNs, transformers, quantization. No dependencies.</description>
   <url>https://github.com/manishn1877/minidl-java</url>
-  <licenses><license><name>See LICENSE</name><url>https://github.com/manishn1877/minidl-java/blob/main/LICENSE</url></license></licenses>
+  <!-- You may choose either license: MIT OR Apache-2.0 (SPDX: MIT OR Apache-2.0) -->
+  <licenses>
+    <license><name>MIT License</name><url>https://github.com/manishn1877/minidl-java/blob/main/LICENSE-MIT</url><distribution>repo</distribution></license>
+    <license><name>Apache License, Version 2.0</name><url>https://github.com/manishn1877/minidl-java/blob/main/LICENSE-APACHE</url><distribution>repo</distribution></license>
+  </licenses>
 
   <properties>
     <maven.compiler.release>17</maven.compiler.release>
@@ -22,6 +26,7 @@
     <sourceDirectory>src</sourceDirectory>
     <resources>
       <resource><directory>.</directory><includes><include>web/*.html</include></includes></resource>
+      <resource><directory>.</directory><targetPath>META-INF</targetPath><includes><include>LICENSE-MIT</include><include>LICENSE-APACHE</include></includes></resource>
     </resources>
     <plugins>
       <plugin>
