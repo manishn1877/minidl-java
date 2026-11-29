@@ -1,0 +1,125 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" width="1200" height="600" role="img" aria-labelledby="t d">
+<title id="t">MiniDL digit CNN data flow with real tensor shapes</title>
+<desc id="d">28 by 28 input, Conv2D 8 filters 3 by 3 gives 8x26x26, max pool gives 8x13x13, Conv2D 16 filters gives 16x11x11, max pool gives 16x5x5 which is 400 values, Dense 64, Dropout, Dense 10.</desc>
+<defs><marker id="arp" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0L9 3L0 6Z" fill="#a78bfa"/></marker><marker id="arc" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0L9 3L0 6Z" fill="#67e8f9"/></marker><marker id="arg" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0L9 3L0 6Z" fill="#86efac"/></marker><marker id="ara" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0L9 3L0 6Z" fill="#fcd34d"/></marker><marker id="arr" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0L9 3L0 6Z" fill="#fda4af"/></marker><marker id="arm" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0L9 3L0 6Z" fill="#97a7bd"/></marker></defs>
+<rect width="1200" height="600" rx="22" fill="#070a12"/>
+<text x="40" y="50" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="24" font-weight="800" fill="#eef3fb" text-anchor="start">The digits CNN, layer by layer (real shapes, 27,562 weights)</text>
+<text x="40" y="76" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="13.5" font-weight="400" fill="#97a7bd" text-anchor="start">Taken from the layer table printed by MnistDemo (docs/logs/mnist-cnn-aug-8-epochs.log). Other MiniDL models use other layer stacks.</text>
+<rect x="36" y="120" width="100" height="150" rx="12" fill="#111c2e" stroke="#97a7bd" stroke-width="2"/>
+<text x="86.0" y="148" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="12" font-weight="700" fill="#eef3fb" text-anchor="middle">Input</text>
+<text x="86.0" y="244" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="13" font-weight="700" fill="#97a7bd" text-anchor="middle">1 × 28 × 28</text>
+<text x="86.0" y="262" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="10.5" font-weight="400" fill="#97a7bd" text-anchor="middle">784 pixels</text>
+<rect x="54" y="157.0" width="64" height="64" fill="#97a7bd" fill-opacity="0.12" stroke="#97a7bd" stroke-opacity=".8"/>
+<path d="M137 195 L148 195" stroke="#97a7bd" stroke-width="2" fill="none" marker-end="url(#arm)"/>
+<rect x="149" y="120" width="100" height="150" rx="12" fill="#111c2e" stroke="#67e8f9" stroke-width="2"/>
+<text x="199.0" y="148" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="12" font-weight="700" fill="#eef3fb" text-anchor="middle">Conv2D 3×3</text>
+<text x="199.0" y="244" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="13" font-weight="700" fill="#67e8f9" text-anchor="middle">8 × 26 × 26</text>
+<text x="199.0" y="262" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="10.5" font-weight="400" fill="#97a7bd" text-anchor="middle">80 weights</text>
+<rect x="167" y="172.0" width="52" height="52" fill="#67e8f9" fill-opacity="0.12" stroke="#67e8f9" stroke-opacity=".8"/>
+<rect x="172" y="169.0" width="52" height="52" fill="#67e8f9" fill-opacity="0.18" stroke="#67e8f9" stroke-opacity=".8"/>
+<rect x="177" y="166.0" width="52" height="52" fill="#67e8f9" fill-opacity="0.24" stroke="#67e8f9" stroke-opacity=".8"/>
+<rect x="182" y="163.0" width="52" height="52" fill="#67e8f9" fill-opacity="0.3" stroke="#67e8f9" stroke-opacity=".8"/>
+<path d="M250 195 L261 195" stroke="#97a7bd" stroke-width="2" fill="none" marker-end="url(#arm)"/>
+<rect x="262" y="120" width="100" height="150" rx="12" fill="#111c2e" stroke="#67e8f9" stroke-width="2"/>
+<text x="312.0" y="148" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="12" font-weight="700" fill="#eef3fb" text-anchor="middle">ReLU</text>
+<text x="312.0" y="244" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="13" font-weight="700" fill="#67e8f9" text-anchor="middle">same shape</text>
+<text x="312.0" y="262" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="10.5" font-weight="400" fill="#97a7bd" text-anchor="middle">0 weights</text>
+<rect x="280" y="172.0" width="52" height="52" fill="#67e8f9" fill-opacity="0.12" stroke="#67e8f9" stroke-opacity=".8"/>
+<rect x="285" y="169.0" width="52" height="52" fill="#67e8f9" fill-opacity="0.18" stroke="#67e8f9" stroke-opacity=".8"/>
+<rect x="290" y="166.0" width="52" height="52" fill="#67e8f9" fill-opacity="0.24" stroke="#67e8f9" stroke-opacity=".8"/>
+<rect x="295" y="163.0" width="52" height="52" fill="#67e8f9" fill-opacity="0.3" stroke="#67e8f9" stroke-opacity=".8"/>
+<path d="M363 195 L374 195" stroke="#97a7bd" stroke-width="2" fill="none" marker-end="url(#arm)"/>
+<rect x="375" y="120" width="100" height="150" rx="12" fill="#111c2e" stroke="#a78bfa" stroke-width="2"/>
+<text x="425.0" y="148" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="12" font-weight="700" fill="#eef3fb" text-anchor="middle">MaxPool 2×2</text>
+<text x="425.0" y="244" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="13" font-weight="700" fill="#a78bfa" text-anchor="middle">8 × 13 × 13</text>
+<text x="425.0" y="262" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="10.5" font-weight="400" fill="#97a7bd" text-anchor="middle">0 weights</text>
+<rect x="393" y="184.0" width="28" height="28" fill="#a78bfa" fill-opacity="0.12" stroke="#a78bfa" stroke-opacity=".8"/>
+<rect x="398" y="181.0" width="28" height="28" fill="#a78bfa" fill-opacity="0.18" stroke="#a78bfa" stroke-opacity=".8"/>
+<rect x="403" y="178.0" width="28" height="28" fill="#a78bfa" fill-opacity="0.24" stroke="#a78bfa" stroke-opacity=".8"/>
+<rect x="408" y="175.0" width="28" height="28" fill="#a78bfa" fill-opacity="0.3" stroke="#a78bfa" stroke-opacity=".8"/>
+<path d="M476 195 L487 195" stroke="#97a7bd" stroke-width="2" fill="none" marker-end="url(#arm)"/>
+<rect x="488" y="120" width="100" height="150" rx="12" fill="#111c2e" stroke="#67e8f9" stroke-width="2"/>
+<text x="538.0" y="148" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="12" font-weight="700" fill="#eef3fb" text-anchor="middle">Conv2D 3×3</text>
+<text x="538.0" y="244" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="13" font-weight="700" fill="#67e8f9" text-anchor="middle">16 × 11 × 11</text>
+<text x="538.0" y="262" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="10.5" font-weight="400" fill="#97a7bd" text-anchor="middle">1,168 weights</text>
+<rect x="506" y="190.0" width="22" height="22" fill="#67e8f9" fill-opacity="0.12" stroke="#67e8f9" stroke-opacity=".8"/>
+<rect x="511" y="187.0" width="22" height="22" fill="#67e8f9" fill-opacity="0.18" stroke="#67e8f9" stroke-opacity=".8"/>
+<rect x="516" y="184.0" width="22" height="22" fill="#67e8f9" fill-opacity="0.24" stroke="#67e8f9" stroke-opacity=".8"/>
+<rect x="521" y="181.0" width="22" height="22" fill="#67e8f9" fill-opacity="0.3" stroke="#67e8f9" stroke-opacity=".8"/>
+<rect x="526" y="178.0" width="22" height="22" fill="#67e8f9" fill-opacity="0.36" stroke="#67e8f9" stroke-opacity=".8"/>
+<path d="M589 195 L600 195" stroke="#97a7bd" stroke-width="2" fill="none" marker-end="url(#arm)"/>
+<rect x="601" y="120" width="100" height="150" rx="12" fill="#111c2e" stroke="#67e8f9" stroke-width="2"/>
+<text x="651.0" y="148" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="12" font-weight="700" fill="#eef3fb" text-anchor="middle">ReLU</text>
+<text x="651.0" y="244" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="13" font-weight="700" fill="#67e8f9" text-anchor="middle">same shape</text>
+<text x="651.0" y="262" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="10.5" font-weight="400" fill="#97a7bd" text-anchor="middle">0 weights</text>
+<rect x="619" y="190.0" width="22" height="22" fill="#67e8f9" fill-opacity="0.12" stroke="#67e8f9" stroke-opacity=".8"/>
+<rect x="624" y="187.0" width="22" height="22" fill="#67e8f9" fill-opacity="0.18" stroke="#67e8f9" stroke-opacity=".8"/>
+<rect x="629" y="184.0" width="22" height="22" fill="#67e8f9" fill-opacity="0.24" stroke="#67e8f9" stroke-opacity=".8"/>
+<rect x="634" y="181.0" width="22" height="22" fill="#67e8f9" fill-opacity="0.3" stroke="#67e8f9" stroke-opacity=".8"/>
+<rect x="639" y="178.0" width="22" height="22" fill="#67e8f9" fill-opacity="0.36" stroke="#67e8f9" stroke-opacity=".8"/>
+<path d="M702 195 L713 195" stroke="#97a7bd" stroke-width="2" fill="none" marker-end="url(#arm)"/>
+<rect x="714" y="120" width="100" height="150" rx="12" fill="#111c2e" stroke="#a78bfa" stroke-width="2"/>
+<text x="764.0" y="148" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="12" font-weight="700" fill="#eef3fb" text-anchor="middle">MaxPool 2×2</text>
+<text x="764.0" y="244" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="13" font-weight="700" fill="#a78bfa" text-anchor="middle">16 × 5 × 5</text>
+<text x="764.0" y="262" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="10.5" font-weight="400" fill="#97a7bd" text-anchor="middle">0 weights</text>
+<rect x="732" y="195.0" width="12" height="12" fill="#a78bfa" fill-opacity="0.12" stroke="#a78bfa" stroke-opacity=".8"/>
+<rect x="737" y="192.0" width="12" height="12" fill="#a78bfa" fill-opacity="0.18" stroke="#a78bfa" stroke-opacity=".8"/>
+<rect x="742" y="189.0" width="12" height="12" fill="#a78bfa" fill-opacity="0.24" stroke="#a78bfa" stroke-opacity=".8"/>
+<rect x="747" y="186.0" width="12" height="12" fill="#a78bfa" fill-opacity="0.3" stroke="#a78bfa" stroke-opacity=".8"/>
+<rect x="752" y="183.0" width="12" height="12" fill="#a78bfa" fill-opacity="0.36" stroke="#a78bfa" stroke-opacity=".8"/>
+<path d="M815 195 L826 195" stroke="#97a7bd" stroke-width="2" fill="none" marker-end="url(#arm)"/>
+<rect x="827" y="120" width="100" height="150" rx="12" fill="#111c2e" stroke="#fcd34d" stroke-width="2"/>
+<text x="877.0" y="148" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="12" font-weight="700" fill="#eef3fb" text-anchor="middle">Dense 400→64</text>
+<text x="877.0" y="244" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="13" font-weight="700" fill="#fcd34d" text-anchor="middle">64</text>
+<text x="877.0" y="262" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="10.5" font-weight="400" fill="#97a7bd" text-anchor="middle">25,664 weights</text>
+<rect x="849" y="162" width="16" height="12" rx="3" fill="#fcd34d" fill-opacity="0.2"/>
+<rect x="869" y="162" width="16" height="12" rx="3" fill="#fcd34d" fill-opacity="0.27"/>
+<rect x="889" y="162" width="16" height="12" rx="3" fill="#fcd34d" fill-opacity="0.34"/>
+<rect x="849" y="180" width="16" height="12" rx="3" fill="#fcd34d" fill-opacity="0.41000000000000003"/>
+<rect x="869" y="180" width="16" height="12" rx="3" fill="#fcd34d" fill-opacity="0.48000000000000004"/>
+<rect x="889" y="180" width="16" height="12" rx="3" fill="#fcd34d" fill-opacity="0.55"/>
+<rect x="849" y="198" width="16" height="12" rx="3" fill="#fcd34d" fill-opacity="0.6200000000000001"/>
+<rect x="869" y="198" width="16" height="12" rx="3" fill="#fcd34d" fill-opacity="0.6900000000000001"/>
+<rect x="889" y="198" width="16" height="12" rx="3" fill="#fcd34d" fill-opacity="0.76"/>
+<path d="M928 195 L939 195" stroke="#97a7bd" stroke-width="2" fill="none" marker-end="url(#arm)"/>
+<rect x="940" y="120" width="100" height="150" rx="12" fill="#111c2e" stroke="#fcd34d" stroke-width="2"/>
+<text x="990.0" y="148" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="12" font-weight="700" fill="#eef3fb" text-anchor="middle">ReLU, Dropout</text>
+<text x="990.0" y="244" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="13" font-weight="700" fill="#fcd34d" text-anchor="middle">64</text>
+<text x="990.0" y="262" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="10.5" font-weight="400" fill="#97a7bd" text-anchor="middle">0 weights</text>
+<rect x="962" y="162" width="16" height="12" rx="3" fill="#fcd34d" fill-opacity="0.76"/>
+<rect x="982" y="162" width="16" height="12" rx="3" fill="#fcd34d" fill-opacity="0.6900000000000001"/>
+<rect x="1002" y="162" width="16" height="12" rx="3" fill="#fcd34d" fill-opacity="0.6200000000000001"/>
+<rect x="962" y="180" width="16" height="12" rx="3" fill="#fcd34d" fill-opacity="0.55"/>
+<rect x="982" y="180" width="16" height="12" rx="3" fill="#fcd34d" fill-opacity="0.48000000000000004"/>
+<rect x="1002" y="180" width="16" height="12" rx="3" fill="#fcd34d" fill-opacity="0.41000000000000003"/>
+<rect x="962" y="198" width="16" height="12" rx="3" fill="#fcd34d" fill-opacity="0.34"/>
+<rect x="982" y="198" width="16" height="12" rx="3" fill="#fcd34d" fill-opacity="0.27"/>
+<rect x="1002" y="198" width="16" height="12" rx="3" fill="#fcd34d" fill-opacity="0.2"/>
+<path d="M1041 195 L1052 195" stroke="#97a7bd" stroke-width="2" fill="none" marker-end="url(#arm)"/>
+<rect x="1053" y="120" width="100" height="150" rx="12" fill="#111c2e" stroke="#86efac" stroke-width="2"/>
+<text x="1103.0" y="148" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="12" font-weight="700" fill="#eef3fb" text-anchor="middle">Dense 64→10</text>
+<text x="1103.0" y="244" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="13" font-weight="700" fill="#86efac" text-anchor="middle">10 scores</text>
+<text x="1103.0" y="262" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="10.5" font-weight="400" fill="#97a7bd" text-anchor="middle">650 weights</text>
+<rect x="1067" y="168" width="12" height="18" rx="3" fill="#86efac" fill-opacity="0.2"/>
+<rect x="1082" y="168" width="12" height="18" rx="3" fill="#86efac" fill-opacity="0.2"/>
+<rect x="1097" y="168" width="12" height="18" rx="3" fill="#86efac" fill-opacity="0.2"/>
+<rect x="1112" y="168" width="12" height="18" rx="3" fill="#86efac" fill-opacity="0.2"/>
+<rect x="1127" y="168" width="12" height="18" rx="3" fill="#86efac" fill-opacity="0.2"/>
+<rect x="1067" y="194" width="12" height="18" rx="3" fill="#86efac" fill-opacity="0.2"/>
+<rect x="1082" y="194" width="12" height="18" rx="3" fill="#86efac" fill-opacity="0.2"/>
+<rect x="1097" y="194" width="12" height="18" rx="3" fill="#86efac" fill-opacity="0.9"/>
+<rect x="1112" y="194" width="12" height="18" rx="3" fill="#86efac" fill-opacity="0.2"/>
+<rect x="1127" y="194" width="12" height="18" rx="3" fill="#86efac" fill-opacity="0.2"/>
+<text x="36" y="312" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="15" font-weight="800" fill="#67e8f9" text-anchor="start">Feature extraction</text>
+<text x="36" y="334" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="13" font-weight="400" fill="#97a7bd" text-anchor="start">Convolution slides a small filter over the picture; the same 9 weights are reused at every position.</text>
+<text x="36" y="352" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="13" font-weight="400" fill="#97a7bd" text-anchor="start">ReLU keeps positive responses. Max pooling keeps the strongest value in each 2×2 window: 26→13 and 11→5 (rounded down).</text>
+<text x="36" y="370" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="13" font-weight="400" fill="#97a7bd" text-anchor="start">The second convolution looks at pooled maps, so each value sees a larger patch of the original digit.</text>
+<text x="36" y="410" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="15" font-weight="800" fill="#fcd34d" text-anchor="start">Classification</text>
+<text x="36" y="432" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="13" font-weight="400" fill="#97a7bd" text-anchor="start">The 16×5×5 maps are read as 400 numbers (MiniDL keeps batches as N × features, so no separate flatten layer is needed).</text>
+<text x="36" y="450" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="13" font-weight="400" fill="#97a7bd" text-anchor="start">Dense layers mix those 400 features into 64, then into 10 scores. Softmax + cross-entropy turns scores into a loss during training.</text>
+<text x="36" y="468" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="13" font-weight="400" fill="#97a7bd" text-anchor="start">At prediction time the largest of the 10 scores is the predicted digit.</text>
+<rect x="30" y="490" width="1140" height="90" rx="16" fill="#0e1522" stroke="#26344b" stroke-width="1.5"/>
+<text x="50" y="520" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="14" font-weight="800" fill="#fda4af" text-anchor="start">Backward pass</text>
+<text x="50" y="542" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="13" font-weight="400" fill="#97a7bd" text-anchor="start">The loss gradient enters at the 10 scores and travels right-to-left through the same layers: Dense → Dropout/ReLU → Dense → MaxPool</text>
+<text x="50" y="560" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="13" font-weight="400" fill="#97a7bd" text-anchor="start">(routes gradient only to the max position) → ReLU → Conv2D → … Each Conv2D and Dense also stores dLoss/dWeight for the optimizer.</text>
+</svg>

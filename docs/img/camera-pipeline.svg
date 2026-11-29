@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" width="1200" height="760" role="img" aria-labelledby="t d">
+<title id="t">Browser to Java camera pipeline</title>
+<desc id="d">The browser reads the webcam, downscales a frame to 320 pixels wide, encodes JPEG, posts it to the local Java server; HandTracker runs skin mask, blobs, rejection, palm, hull, fingertips and Kalman tracking; JSON is returned and the browser draws the overlay; air-drawings can be sent to the handwriting CNN.</desc>
+<defs><marker id="arp" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0L9 3L0 6Z" fill="#a78bfa"/></marker><marker id="arc" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0L9 3L0 6Z" fill="#67e8f9"/></marker><marker id="arg" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0L9 3L0 6Z" fill="#86efac"/></marker><marker id="ara" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0L9 3L0 6Z" fill="#fcd34d"/></marker><marker id="arr" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0L9 3L0 6Z" fill="#fda4af"/></marker><marker id="arm" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0L9 3L0 6Z" fill="#97a7bd"/></marker></defs>
+<rect width="1200" height="760" rx="22" fill="#070a12"/>
+<text x="40" y="50" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="26" font-weight="800" fill="#eef3fb" text-anchor="start">Camera: browser captures, Java sees</text>
+<text x="40" y="76" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="13.5" font-weight="400" fill="#97a7bd" text-anchor="start">The JDK has no webcam API, so the browser reads the camera. Every pixel decision after that is made by Java code (HandTracker), not by a neural network.</text>
+<rect x="30" y="100" width="1140" height="150" rx="16" fill="#0e1522" stroke="#67e8f9" stroke-width="1.5"/>
+<text x="48" y="126" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="13" font-weight="700" fill="#67e8f9" text-anchor="start">IN THE BROWSER (web/camera.html)</text>
+<rect x="55" y="145" width="215" height="80" rx="12" fill="#111c2e" stroke="#26344b" stroke-width="2"/>
+<text x="162.5" y="181.0" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="16" font-weight="700" fill="#eef3fb" text-anchor="middle">Webcam</text>
+<text x="162.5" y="201.0" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="12.5" font-weight="400" fill="#97a7bd" text-anchor="middle">getUserMedia</text>
+<path d="M270 185 L336 185" stroke="#67e8f9" stroke-width="2.5" fill="none" marker-end="url(#arc)"/>
+<rect x="340" y="145" width="215" height="80" rx="12" fill="#111c2e" stroke="#67e8f9" stroke-width="2"/>
+<text x="447.5" y="181.0" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="16" font-weight="700" fill="#eef3fb" text-anchor="middle">Frame capture</text>
+<text x="447.5" y="201.0" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="12.5" font-weight="400" fill="#97a7bd" text-anchor="middle">canvas, 320 px wide</text>
+<path d="M555 185 L621 185" stroke="#67e8f9" stroke-width="2.5" fill="none" marker-end="url(#arc)"/>
+<rect x="625" y="145" width="215" height="80" rx="12" fill="#111c2e" stroke="#67e8f9" stroke-width="2"/>
+<text x="732.5" y="181.0" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="16" font-weight="700" fill="#eef3fb" text-anchor="middle">JPEG encode</text>
+<text x="732.5" y="201.0" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="12.5" font-weight="400" fill="#97a7bd" text-anchor="middle">quality 0.7</text>
+<path d="M840 185 L906 185" stroke="#67e8f9" stroke-width="2.5" fill="none" marker-end="url(#arc)"/>
+<rect x="910" y="145" width="215" height="80" rx="12" fill="#111c2e" stroke="#67e8f9" stroke-width="2"/>
+<text x="1017.5" y="181.0" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="16" font-weight="700" fill="#eef3fb" text-anchor="middle">HTTP POST</text>
+<text x="1017.5" y="201.0" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="12.5" font-weight="400" fill="#97a7bd" text-anchor="middle">api/hand, X-MiniDL header</text>
+<rect x="30" y="270" width="1140" height="300" rx="16" fill="#0e1522" stroke="#a78bfa" stroke-width="1.5"/>
+<text x="48" y="296" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="13" font-weight="700" fill="#a78bfa" text-anchor="start">ON YOUR COMPUTER: local Java server (HandwritingServer → HandTracker.process)</text>
+<rect x="55" y="315" width="215" height="80" rx="12" fill="#111c2e" stroke="#a78bfa" stroke-width="2"/>
+<text x="162.5" y="351.0" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="16" font-weight="700" fill="#eef3fb" text-anchor="middle">Decode JPEG</text>
+<text x="162.5" y="371.0" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="12.5" font-weight="400" fill="#97a7bd" text-anchor="middle">ImageIO, size limits</text>
+<path d="M270 355 L336 355" stroke="#a78bfa" stroke-width="2.5" fill="none" marker-end="url(#arp)"/>
+<rect x="340" y="315" width="215" height="80" rx="12" fill="#111c2e" stroke="#a78bfa" stroke-width="2"/>
+<text x="447.5" y="351.0" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="16" font-weight="700" fill="#eef3fb" text-anchor="middle">Skin mask</text>
+<text x="447.5" y="371.0" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="12.5" font-weight="400" fill="#97a7bd" text-anchor="middle">calibrated histogram or YCrCb rule</text>
+<path d="M555 355 L621 355" stroke="#a78bfa" stroke-width="2.5" fill="none" marker-end="url(#arp)"/>
+<rect x="625" y="315" width="215" height="80" rx="12" fill="#111c2e" stroke="#a78bfa" stroke-width="2"/>
+<text x="732.5" y="351.0" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="16" font-weight="700" fill="#eef3fb" text-anchor="middle">Background / wave</text>
+<text x="732.5" y="371.0" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="12.5" font-weight="400" fill="#97a7bd" text-anchor="middle">learned reference or motion</text>
+<path d="M840 355 L906 355" stroke="#a78bfa" stroke-width="2.5" fill="none" marker-end="url(#arp)"/>
+<rect x="910" y="315" width="215" height="80" rx="12" fill="#111c2e" stroke="#a78bfa" stroke-width="2"/>
+<text x="1017.5" y="351.0" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="16" font-weight="700" fill="#eef3fb" text-anchor="middle">Blobs</text>
+<text x="1017.5" y="371.0" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="12.5" font-weight="400" fill="#97a7bd" text-anchor="middle">connected regions</text>
+<path d="M1017 397 L1017 415 L162 415 L162 432" stroke="#a78bfa" stroke-width="2.5" fill="none" marker-end="url(#arp)"/>
+<rect x="55" y="435" width="215" height="80" rx="12" fill="#111c2e" stroke="#fda4af" stroke-width="2"/>
+<text x="162.5" y="471.0" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="16" font-weight="700" fill="#eef3fb" text-anchor="middle">Reject non-hands</text>
+<text x="162.5" y="491.0" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="12.5" font-weight="400" fill="#97a7bd" text-anchor="middle">face (holes), wall, sliver</text>
+<path d="M270 475 L336 475" stroke="#a78bfa" stroke-width="2.5" fill="none" marker-end="url(#arp)"/>
+<rect x="340" y="435" width="215" height="80" rx="12" fill="#111c2e" stroke="#a78bfa" stroke-width="2"/>
+<text x="447.5" y="471.0" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="16" font-weight="700" fill="#eef3fb" text-anchor="middle">Palm</text>
+<text x="447.5" y="491.0" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="12.5" font-weight="400" fill="#97a7bd" text-anchor="middle">distance transform</text>
+<path d="M555 475 L621 475" stroke="#a78bfa" stroke-width="2.5" fill="none" marker-end="url(#arp)"/>
+<rect x="625" y="435" width="215" height="80" rx="12" fill="#111c2e" stroke="#a78bfa" stroke-width="2"/>
+<text x="732.5" y="471.0" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="16" font-weight="700" fill="#eef3fb" text-anchor="middle">Hull + defects</text>
+<text x="732.5" y="491.0" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="12.5" font-weight="400" fill="#97a7bd" text-anchor="middle">outline, valleys</text>
+<path d="M840 475 L906 475" stroke="#a78bfa" stroke-width="2.5" fill="none" marker-end="url(#arp)"/>
+<rect x="910" y="435" width="215" height="80" rx="12" fill="#111c2e" stroke="#a78bfa" stroke-width="2"/>
+<text x="1017.5" y="471.0" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="16" font-weight="700" fill="#eef3fb" text-anchor="middle">Fingertips</text>
+<text x="1017.5" y="491.0" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="12.5" font-weight="400" fill="#97a7bd" text-anchor="middle">far, narrow, merged</text>
+<text x="55" y="545" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="13" font-weight="400" fill="#97a7bd" text-anchor="start">Then: finger count 0 to 5 → gesture name; up to two hands keep their slot; a Kalman filter smooths the pointer and coasts for a few frames.</text>
+<rect x="30" y="590" width="1140" height="150" rx="16" fill="#0e1522" stroke="#67e8f9" stroke-width="1.5"/>
+<text x="48" y="616" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="13" font-weight="700" fill="#67e8f9" text-anchor="start">BACK IN THE BROWSER</text>
+<rect x="55" y="635" width="330" height="80" rx="12" fill="#111c2e" stroke="#67e8f9" stroke-width="2"/>
+<text x="220.0" y="671.0" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="16" font-weight="700" fill="#eef3fb" text-anchor="middle">JSON result</text>
+<text x="220.0" y="691.0" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="12.5" font-weight="400" fill="#97a7bd" text-anchor="middle">hands, tips, hull, outline, rejected, ms</text>
+<rect x="430" y="635" width="330" height="80" rx="12" fill="#111c2e" stroke="#67e8f9" stroke-width="2"/>
+<text x="595.0" y="671.0" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="16" font-weight="700" fill="#eef3fb" text-anchor="middle">Overlay + pen logic</text>
+<text x="595.0" y="691.0" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="12.5" font-weight="400" fill="#97a7bd" text-anchor="middle">outline, tips, pointer, gestures</text>
+<rect x="805" y="635" width="335" height="80" rx="12" fill="#111c2e" stroke="#86efac" stroke-width="2"/>
+<text x="972.5" y="671.0" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="16" font-weight="700" fill="#eef3fb" text-anchor="middle">Air-drawing → api/predict</text>
+<text x="972.5" y="691.0" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="12.5" font-weight="400" fill="#97a7bd" text-anchor="middle">separate MNIST/EMNIST CNN</text>
+<path d="M385 675 L426 675" stroke="#67e8f9" stroke-width="2.5" fill="none" marker-end="url(#arc)"/>
+<path d="M760 675 L801 675" stroke="#86efac" stroke-width="2.5" fill="none" marker-end="url(#arg)"/>
+<path d="M1017 517 L1017 580 L220 580 L220 631" stroke="#67e8f9" stroke-width="2" fill="none" stroke-dasharray="7 6" marker-end="url(#arc)"/>
+<text x="620" y="573" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="12" font-weight="600" fill="#67e8f9" text-anchor="middle">result returned as JSON</text>
+</svg>

@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 620" width="1200" height="620" role="img" aria-labelledby="t d">
+<title id="t">Handwriting recognition from pixels to a predicted character</title>
+<desc id="d">A drawing is captured, cropped and normalised to a 28 by 28 tensor, passed through convolutional and dense layers to class scores, and the highest score is the predicted character. Training compares scores with the true label using a loss and backpropagation.</desc>
+<defs><marker id="arp" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0L9 3L0 6Z" fill="#a78bfa"/></marker><marker id="arc" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0L9 3L0 6Z" fill="#67e8f9"/></marker><marker id="arg" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0L9 3L0 6Z" fill="#86efac"/></marker><marker id="ara" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0L9 3L0 6Z" fill="#fcd34d"/></marker><marker id="arr" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0L9 3L0 6Z" fill="#fda4af"/></marker><marker id="arm" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0L9 3L0 6Z" fill="#97a7bd"/></marker></defs>
+<rect width="1200" height="620" rx="22" fill="#070a12"/>
+<text x="40" y="50" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="26" font-weight="800" fill="#eef3fb" text-anchor="start">Handwriting: from pixels to a character</text>
+<text x="40" y="76" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="13.5" font-weight="400" fill="#97a7bd" text-anchor="start">Inference (what the web app does) is the top row. Training (done earlier, offline) adds the bottom row.</text>
+<rect x="30" y="100" width="1140" height="260" rx="16" fill="#0e1522" stroke="#67e8f9" stroke-width="1.5"/>
+<text x="48" y="126" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="13" font-weight="700" fill="#67e8f9" text-anchor="start">INFERENCE: web/index.html → HandwritingServer → DigitPreprocess → model.predict</text>
+<rect x="46" y="150" width="132" height="110" rx="12" fill="#111c2e" stroke="#26344b" stroke-width="2"/>
+<text x="112.0" y="201.0" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="16" font-weight="700" fill="#eef3fb" text-anchor="middle">Ink on canvas</text>
+<text x="112.0" y="221.0" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="12.5" font-weight="400" fill="#97a7bd" text-anchor="middle">mouse, touch, air</text>
+<path d="M178 205 L204 205" stroke="#67e8f9" stroke-width="2.5" fill="none" marker-end="url(#arc)"/>
+<rect x="206" y="150" width="132" height="110" rx="12" fill="#111c2e" stroke="#26344b" stroke-width="2"/>
+<text x="272.0" y="201.0" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="16" font-weight="700" fill="#eef3fb" text-anchor="middle">Crop to ink</text>
+<text x="272.0" y="221.0" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="12.5" font-weight="400" fill="#97a7bd" text-anchor="middle">bounding box</text>
+<path d="M338 205 L364 205" stroke="#67e8f9" stroke-width="2.5" fill="none" marker-end="url(#arc)"/>
+<rect x="366" y="150" width="132" height="110" rx="12" fill="#111c2e" stroke="#26344b" stroke-width="2"/>
+<text x="432.0" y="193.0" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="16" font-weight="700" fill="#eef3fb" text-anchor="middle">Resize + centre</text>
+<text x="432.0" y="213.0" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="12.5" font-weight="400" fill="#97a7bd" text-anchor="middle">digits: 20 px</text>
+<text x="432.0" y="230.0" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="12.5" font-weight="400" fill="#97a7bd" text-anchor="middle">letters: 24 px</text>
+<path d="M498 205 L524 205" stroke="#67e8f9" stroke-width="2.5" fill="none" marker-end="url(#arc)"/>
+<rect x="526" y="150" width="132" height="110" rx="12" fill="#111c2e" stroke="#67e8f9" stroke-width="2"/>
+<text x="592.0" y="193.0" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="16" font-weight="700" fill="#eef3fb" text-anchor="middle">Input tensor</text>
+<text x="592.0" y="213.0" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="12.5" font-weight="400" fill="#97a7bd" text-anchor="middle">1 × 28 × 28</text>
+<text x="592.0" y="230.0" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="12.5" font-weight="400" fill="#97a7bd" text-anchor="middle">values 0 to 1</text>
+<path d="M658 205 L684 205" stroke="#67e8f9" stroke-width="2.5" fill="none" marker-end="url(#arc)"/>
+<rect x="686" y="150" width="132" height="110" rx="12" fill="#111c2e" stroke="#67e8f9" stroke-width="2"/>
+<text x="752.0" y="193.0" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="16" font-weight="700" fill="#eef3fb" text-anchor="middle">Hidden layers</text>
+<text x="752.0" y="213.0" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="12.5" font-weight="400" fill="#97a7bd" text-anchor="middle">Conv / pool / Dense</text>
+<text x="752.0" y="230.0" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="12.5" font-weight="400" fill="#97a7bd" text-anchor="middle">learned features</text>
+<path d="M818 205 L844 205" stroke="#67e8f9" stroke-width="2.5" fill="none" marker-end="url(#arc)"/>
+<rect x="846" y="150" width="132" height="110" rx="12" fill="#111c2e" stroke="#67e8f9" stroke-width="2"/>
+<text x="912.0" y="193.0" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="16" font-weight="700" fill="#eef3fb" text-anchor="middle">Output scores</text>
+<text x="912.0" y="213.0" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="12.5" font-weight="400" fill="#97a7bd" text-anchor="middle">10 to 62 classes</text>
+<text x="912.0" y="230.0" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="12.5" font-weight="400" fill="#97a7bd" text-anchor="middle">one per class</text>
+<path d="M978 205 L1004 205" stroke="#67e8f9" stroke-width="2.5" fill="none" marker-end="url(#arc)"/>
+<rect x="1006" y="150" width="132" height="110" rx="12" fill="#111c2e" stroke="#86efac" stroke-width="2"/>
+<text x="1072.0" y="201.0" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="16" font-weight="700" fill="#eef3fb" text-anchor="middle">Predicted</text>
+<text x="1072.0" y="221.0" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="12.5" font-weight="400" fill="#97a7bd" text-anchor="middle">argmax + top 6</text>
+<text x="46" y="295" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="13" font-weight="400" fill="#97a7bd" text-anchor="start">Line mode recognises one locked character at a time; scan mode first finds each character as a separate blob of ink.</text>
+<text x="46" y="315" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="13" font-weight="400" fill="#97a7bd" text-anchor="start">Capital vs small letters (52 and 62 classes) also use the character's height relative to the line (LetterCase).</text>
+<text x="46" y="335" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="13" font-weight="400" fill="#97a7bd" text-anchor="start">The classifier sees only the prepared 28×28 tensor, never the camera frame.</text>
+<rect x="30" y="380" width="1140" height="220" rx="16" fill="#0e1522" stroke="#a78bfa" stroke-width="1.5"/>
+<text x="48" y="406" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="13" font-weight="700" fill="#a78bfa" text-anchor="start">TRAINING (MnistDemo, EmnistDemo, AlnumDemo): the same forward pass, then learn from the error</text>
+<rect x="50" y="430" width="150" height="80" rx="12" fill="#111c2e" stroke="#26344b" stroke-width="2"/>
+<text x="125.0" y="466.0" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="16" font-weight="700" fill="#eef3fb" text-anchor="middle">Labelled sample</text>
+<text x="125.0" y="486.0" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="12.5" font-weight="400" fill="#97a7bd" text-anchor="middle">image + true class</text>
+<path d="M200 470 L286 470" stroke="#97a7bd" stroke-width="2.5" fill="none" marker-end="url(#arm)"/>
+<rect x="290" y="430" width="150" height="80" rx="12" fill="#111c2e" stroke="#67e8f9" stroke-width="2"/>
+<text x="365.0" y="466.0" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="16" font-weight="700" fill="#eef3fb" text-anchor="middle">Forward pass</text>
+<text x="365.0" y="486.0" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="12.5" font-weight="400" fill="#97a7bd" text-anchor="middle">scores</text>
+<path d="M440 470 L526 470" stroke="#97a7bd" stroke-width="2.5" fill="none" marker-end="url(#arm)"/>
+<rect x="530" y="430" width="150" height="80" rx="12" fill="#111c2e" stroke="#fcd34d" stroke-width="2"/>
+<text x="605.0" y="466.0" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="16" font-weight="700" fill="#eef3fb" text-anchor="middle">Loss</text>
+<text x="605.0" y="486.0" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="12.5" font-weight="400" fill="#97a7bd" text-anchor="middle">softmax cross-entropy</text>
+<path d="M680 470 L766 470" stroke="#97a7bd" stroke-width="2.5" fill="none" marker-end="url(#arm)"/>
+<rect x="770" y="430" width="150" height="80" rx="12" fill="#111c2e" stroke="#fda4af" stroke-width="2"/>
+<text x="845.0" y="466.0" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="16" font-weight="700" fill="#eef3fb" text-anchor="middle">Backpropagation</text>
+<text x="845.0" y="486.0" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="12.5" font-weight="400" fill="#97a7bd" text-anchor="middle">gradients per weight</text>
+<path d="M920 470 L1006 470" stroke="#97a7bd" stroke-width="2.5" fill="none" marker-end="url(#arm)"/>
+<rect x="1010" y="430" width="150" height="80" rx="12" fill="#111c2e" stroke="#86efac" stroke-width="2"/>
+<text x="1085.0" y="466.0" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="16" font-weight="700" fill="#eef3fb" text-anchor="middle">Optimizer</text>
+<text x="1085.0" y="486.0" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="12.5" font-weight="400" fill="#97a7bd" text-anchor="middle">Adam: new weights</text>
+<path d="M1085 512 L1085 545 L365 545 L365 514" stroke="#86efac" stroke-width="2.5" fill="none" stroke-dasharray="7 6" marker-end="url(#arg)"/>
+<text x="725" y="565" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="12.5" font-weight="600" fill="#86efac" text-anchor="middle">updated weights are used on the next batch; a saved .bin file is what the web app loads</text>
+<text x="50" y="585" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="12.5" font-weight="400" fill="#97a7bd" text-anchor="start">Optional teaching in the web app: a corrected drawing takes a few small training steps on the shared model.</text>
+</svg>

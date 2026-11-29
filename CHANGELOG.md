@@ -1,5 +1,16 @@
 # Changelog
 
+## Documentation update after 1.5.1 (no code changes)
+
+- README: new visual overview at the top (architecture, forward/backward training, a CNN with its real layer shapes, LSTM, Transformer, autograd, quantization and serving, handwriting pipeline, browser-to-Java camera pipeline). The full tutorial below it is kept; stale counts (171 tests, Maven version 1.2.0) were corrected and the table of contents now lists sections 17 to 23.
+- Camera documentation states exactly what the code does: the browser captures a 320 px frame, encodes JPEG (quality 0.7) and POSTs it to `api/hand`; `HandTracker` is an image-processing and geometry pipeline, not a neural network; air-drawings reach the handwriting CNN through `api/predict`. There is no Android implementation in the repository.
+- New dark results dashboard `report.html` (identical copy in `docs/report.html`, published by GitHub Pages) that labels every result as a measured run, an automated test, manual qualitative testing or a result from different machines, and lists where each number comes from.
+- Five architecture diagrams as SVG in `docs/img/`.
+- Quantization results: three recorded runs are now shown side by side (99.02 / 99.19 / 98.90 for float32) instead of one.
+- `CONTRIBUTING.md` rewritten for the current layout, `./run.sh`, Maven, Java 17 and 21 CI, and result reporting rules.
+- `docs/index.html` links to the new dashboard.
+- Test suite at the time of writing: 332 passed, 0 failed.
+
 ## 1.5.1 - keep faces, walls and furniture out of the finger tracking
 
 Reported after testing with a real camera: the tracker counted the face and background objects as hands (colour alone cannot tell skin from a wooden wall or a face).
