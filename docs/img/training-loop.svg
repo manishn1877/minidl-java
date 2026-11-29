@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" width="1200" height="560" role="img" aria-labelledby="t d">
+<title id="t">Forward and backward propagation in MiniDL</title>
+<desc id="d">Tensors flow forward through layers to a prediction and a loss; gradients flow backward through the same layers; the optimizer updates parameters.</desc>
+<defs><marker id="arp" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0L9 3L0 6Z" fill="#a78bfa"/></marker><marker id="arc" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0L9 3L0 6Z" fill="#67e8f9"/></marker><marker id="arg" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0L9 3L0 6Z" fill="#86efac"/></marker><marker id="ara" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0L9 3L0 6Z" fill="#fcd34d"/></marker><marker id="arr" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0L9 3L0 6Z" fill="#fda4af"/></marker><marker id="arm" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0L9 3L0 6Z" fill="#97a7bd"/></marker></defs>
+<rect width="1200" height="560" rx="22" fill="#070a12"/>
+<text x="40" y="50" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="24" font-weight="800" fill="#eef3fb" text-anchor="start">One training step: tensors go forward, gradients come back</text>
+<text x="40" y="76" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="14" font-weight="400" fill="#97a7bd" text-anchor="start">Sequential.trainStep(x, y, loss, optimizer): forward, loss, backward, update.</text>
+<rect x="30" y="100" width="1140" height="300" rx="16" fill="#0e1522" stroke="#26344b" stroke-width="1.5"/>
+<rect x="55" y="140" width="180" height="80" rx="12" fill="#111c2e" stroke="#26344b" stroke-width="2"/>
+<text x="145.0" y="176.0" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="16" font-weight="700" fill="#eef3fb" text-anchor="middle">Input batch</text>
+<text x="145.0" y="196.0" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="12.5" font-weight="400" fill="#97a7bd" text-anchor="middle">x : N × features</text>
+<rect x="275" y="140" width="180" height="80" rx="12" fill="#111c2e" stroke="#67e8f9" stroke-width="2"/>
+<text x="365.0" y="176.0" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="16" font-weight="700" fill="#eef3fb" text-anchor="middle">Layer 1</text>
+<text x="365.0" y="196.0" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="12.5" font-weight="400" fill="#97a7bd" text-anchor="middle">e.g. Conv2D</text>
+<rect x="495" y="140" width="180" height="80" rx="12" fill="#111c2e" stroke="#67e8f9" stroke-width="2"/>
+<text x="585.0" y="176.0" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="16" font-weight="700" fill="#eef3fb" text-anchor="middle">Layer 2</text>
+<text x="585.0" y="196.0" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="12.5" font-weight="400" fill="#97a7bd" text-anchor="middle">e.g. ReLU / pool</text>
+<rect x="715" y="140" width="180" height="80" rx="12" fill="#111c2e" stroke="#67e8f9" stroke-width="2"/>
+<text x="805.0" y="176.0" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="16" font-weight="700" fill="#eef3fb" text-anchor="middle">Layer k</text>
+<text x="805.0" y="196.0" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="12.5" font-weight="400" fill="#97a7bd" text-anchor="middle">e.g. Dense</text>
+<rect x="935" y="140" width="180" height="80" rx="12" fill="#111c2e" stroke="#26344b" stroke-width="2"/>
+<text x="1025.0" y="176.0" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="16" font-weight="700" fill="#eef3fb" text-anchor="middle">Scores</text>
+<text x="1025.0" y="196.0" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="12.5" font-weight="400" fill="#97a7bd" text-anchor="middle">logits : N × classes</text>
+<path d="M235 180 L271 180" stroke="#67e8f9" stroke-width="2.5" fill="none" marker-end="url(#arc)"/>
+<path d="M455 180 L491 180" stroke="#67e8f9" stroke-width="2.5" fill="none" marker-end="url(#arc)"/>
+<path d="M675 180 L711 180" stroke="#67e8f9" stroke-width="2.5" fill="none" marker-end="url(#arc)"/>
+<path d="M895 180 L931 180" stroke="#67e8f9" stroke-width="2.5" fill="none" marker-end="url(#arc)"/>
+<rect x="935" y="285" width="180" height="80" rx="12" fill="#111c2e" stroke="#fcd34d" stroke-width="2"/>
+<text x="1025.0" y="321.0" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="16" font-weight="700" fill="#eef3fb" text-anchor="middle">Loss</text>
+<text x="1025.0" y="341.0" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="12.5" font-weight="400" fill="#97a7bd" text-anchor="middle">scalar + dLoss/dScores</text>
+<path d="M1025 222 L1025 281" stroke="#fcd34d" stroke-width="2.5" fill="none" marker-end="url(#ara)"/>
+<text x="1090" y="255" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="12" font-weight="600" fill="#fcd34d" text-anchor="end">compare with</text>
+<text x="1090" y="272" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="12" font-weight="600" fill="#fcd34d" text-anchor="end">labels y</text>
+<path d="M935 325 L879 325" stroke="#fda4af" stroke-width="2.5" fill="none" marker-end="url(#arr)"/>
+<rect x="735" y="285" width="140" height="80" rx="12" fill="#111c2e" stroke="#fda4af" stroke-width="2"/>
+<text x="805" y="318" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="15" font-weight="700" fill="#eef3fb" text-anchor="middle">backward()</text>
+<text x="805" y="340" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="11.5" font-weight="400" fill="#97a7bd" text-anchor="middle">grad k: dLoss/d(input)</text>
+<text x="805" y="356" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="11.5" font-weight="400" fill="#97a7bd" text-anchor="middle">+ dLoss/d(weights)</text>
+<rect x="515" y="285" width="140" height="80" rx="12" fill="#111c2e" stroke="#fda4af" stroke-width="2"/>
+<text x="585" y="318" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="15" font-weight="700" fill="#eef3fb" text-anchor="middle">backward()</text>
+<text x="585" y="340" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="11.5" font-weight="400" fill="#97a7bd" text-anchor="middle">grad 2: dLoss/d(input)</text>
+<text x="585" y="356" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="11.5" font-weight="400" fill="#97a7bd" text-anchor="middle">+ dLoss/d(weights)</text>
+<rect x="295" y="285" width="140" height="80" rx="12" fill="#111c2e" stroke="#fda4af" stroke-width="2"/>
+<text x="365" y="318" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="15" font-weight="700" fill="#eef3fb" text-anchor="middle">backward()</text>
+<text x="365" y="340" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="11.5" font-weight="400" fill="#97a7bd" text-anchor="middle">grad 1: dLoss/d(input)</text>
+<text x="365" y="356" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="11.5" font-weight="400" fill="#97a7bd" text-anchor="middle">+ dLoss/d(weights)</text>
+<path d="M735 325 L659 325" stroke="#fda4af" stroke-width="2.5" fill="none" marker-end="url(#arr)"/>
+<path d="M515 325 L439 325" stroke="#fda4af" stroke-width="2.5" fill="none" marker-end="url(#arr)"/>
+<text x="55" y="126" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="12" font-weight="700" fill="#97a7bd" text-anchor="start">FORWARD (blue)  ·  BACKWARD (red)</text>
+<text x="60" y="330" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="12" font-weight="400" fill="#97a7bd" text-anchor="start">Each layer saves what its</text>
+<text x="60" y="348" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="12" font-weight="400" fill="#97a7bd" text-anchor="start">backward() needs during forward().</text>
+<text x="60" y="380" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="12" font-weight="400" fill="#97a7bd" text-anchor="start">The first layer skips the input gradient (setComputeInputGrad).</text>
+<rect x="30" y="420" width="1140" height="120" rx="16" fill="#0e1522" stroke="#26344b" stroke-width="1.5"/>
+<rect x="60" y="445" width="250" height="70" rx="12" fill="#111c2e" stroke="#fda4af" stroke-width="2"/>
+<text x="185.0" y="476.0" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="16" font-weight="700" fill="#eef3fb" text-anchor="middle">Param.grad filled</text>
+<text x="185.0" y="496.0" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="12.5" font-weight="400" fill="#97a7bd" text-anchor="middle">dLoss/dWeight per parameter</text>
+<path d="M310 480 L376 480" stroke="#86efac" stroke-width="2.5" fill="none" marker-end="url(#arg)"/>
+<rect x="380" y="445" width="250" height="70" rx="12" fill="#111c2e" stroke="#86efac" stroke-width="2"/>
+<text x="505.0" y="476.0" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="16" font-weight="700" fill="#eef3fb" text-anchor="middle">Optimizer.step</text>
+<text x="505.0" y="496.0" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="12.5" font-weight="400" fill="#97a7bd" text-anchor="middle">SGD / Adam(W) / RMSProp</text>
+<path d="M630 480 L696 480" stroke="#86efac" stroke-width="2.5" fill="none" marker-end="url(#arg)"/>
+<rect x="700" y="445" width="250" height="70" rx="12" fill="#111c2e" stroke="#86efac" stroke-width="2"/>
+<text x="825.0" y="476.0" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="16" font-weight="700" fill="#eef3fb" text-anchor="middle">Param.value updated</text>
+<text x="825.0" y="496.0" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="12.5" font-weight="400" fill="#97a7bd" text-anchor="middle">next forward pass is better</text>
+<text x="980" y="470" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="14" font-weight="700" fill="#eef3fb" text-anchor="start">Repeat for every batch</text>
+<text x="980" y="492" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="12.5" font-weight="400" fill="#97a7bd" text-anchor="start">and epoch. Inference stops</text>
+<text x="980" y="510" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="12.5" font-weight="400" fill="#97a7bd" text-anchor="start">after the forward pass.</text>
+</svg>

@@ -1,4 +1,283 @@
-# MiniDL: a tiny deep learning library in pure Java
+<div align="center">
+
+# MiniDL
+
+### A deep learning library written from scratch in pure Java
+
+Tensors, backpropagation, automatic differentiation, CNNs, LSTMs, Transformers, quantization and model serving, with **no external machine-learning library**. Small enough to read, complete enough to train real models.
+
+[![CI](https://github.com/manishn1877/minidl-java/actions/workflows/ci.yml/badge.svg)](https://github.com/manishn1877/minidl-java/actions/workflows/ci.yml)
+![Java 17+](https://img.shields.io/badge/Java-17%2B-ED8B00?logo=openjdk&logoColor=white)
+![Version 1.5.1](https://img.shields.io/badge/version-1.5.1-22C55E)
+![Dependencies 0](https://img.shields.io/badge/dependencies-0-8B5CF6)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
+[**Handwriting app**](https://manishn1877.github.io/minidl-java/handwriting.html) ·
+[**Camera app**](https://manishn1877.github.io/minidl-java/camera.html) ·
+[**Results dashboard**](https://manishn1877.github.io/minidl-java/report.html) ·
+[**Project site**](https://manishn1877.github.io/minidl-java/) ·
+[**Changelog**](CHANGELOG.md) ·
+[**Contributing**](CONTRIBUTING.md)
+
+</div>
+
+> The two applications and the dashboard are static pages. The pages draw and capture; **a Java server running on your own computer does the recognising** (`./run-web.sh`, or `java -jar dist/minidl-1.5.1.jar web`). See [Website and GitHub Pages](#21-website-and-github-pages).
+
+## Contents of this overview
+
+[What MiniDL does](#what-minidl-does) · [How it works inside](#how-minidl-works-inside) · [CNN walk-through](#a-cnn-step-by-step) · [LSTM and Transformer](#lstm-and-transformer) · [Autograd](#autograd-gradients-without-hand-written-backward) · [Quantization and serving](#quantization-saving-loading-and-serving) · [Handwriting recognition](#handwriting-recognition-from-pixels-to-a-character) · [Camera](#the-java-camera-feature) · [Results](#measured-results) · [Quick start](#quick-start-in-one-minute) · [Detailed guide](#table-of-contents)
+
+---
+
+## What MiniDL does
+
+MiniDL contains every part needed to **define, train, save, shrink and serve** a neural network, written in plain Java 17 with no dependencies:
+
+| Area | What is in the repository |
+|---|---|
+| Tensors | 2-D `Tensor` and N-dimensional `NDTensor` (views, broadcasting, batched matmul), multi-threaded matrix kernels, optional SIMD kernels through the Java Vector API |
+| Layers | Dense, Conv2D (incl. dilated and grouped), MaxPool2D, AvgPool2D, BatchNorm, BatchNorm2D, LayerNorm, Dropout, Residual, LSTM, Embedding, CausalSelfAttention, ResNet builder |
+| Training | Losses, SGD / Adam / AdamW / RMSProp, learning-rate schedules, gradient clipping, validation, early stopping, 16-bit (FP16 / bfloat16) mixed precision with loss scaling |
+| Gradients | Hand-written `backward()` in every layer **and** an autograd engine (`Var`), checked against numerical gradients |
+| Models on disk | Text and binary model files, SafeTensors (PyTorch layout) import/export |
+| Shrinking | bfloat16, int8 and int4 quantization for prediction |
+| Serving | Local HTTP model server with batching, worker pools, limits and Prometheus metrics |
+| Data | MNIST, EMNIST, CIFAR-10, text and BPE tokens, memory-mapped data, augmentation |
+| Applications | Handwriting recognition (digits and letters) and a browser-camera finger tracker whose image processing runs in Java |
+
+It is an **educational and experimental** library, not a replacement for production frameworks. See [Limits](#12-limits-be-honest-about-these).
+
+## How MiniDL works inside
+
+<p align="center"><img src="docs/img/architecture-overview.svg" alt="MiniDL architecture overview: data, tensors, layers, loss, optimizer, model lifecycle and applications" width="100%"></p>
+
+Not every model uses every box. A plain `Dense` network never touches convolution or attention, the camera tracker uses no neural network at all, and quantized models are for prediction only.
+
+### Training: tensors forward, gradients backward
+
+<p align="center"><img src="docs/img/training-loop.svg" alt="Forward pass produces scores and a loss; backward pass sends gradients through the layers in reverse; the optimizer updates parameters" width="100%"></p>
+
+1. **Forward propagation.** A batch is a tensor of shape `N × features`. Each `Layer.forward()` turns its input tensor into an output tensor and remembers what its backward pass will need.
+2. **Loss.** A `Loss` compares the final scores with the labels and returns one number (how wrong) plus the gradient of that number with respect to the scores.
+3. **Backpropagation.** `Sequential.backward()` walks the layers in reverse. Each `Layer.backward()` receives the gradient with respect to its output, fills `Param.grad` for its own weights, and returns the gradient with respect to its input for the layer before it.
+4. **Optimizer.** `Optimizer.step()` reads every `Param.grad` and updates `Param.value`. Then the next batch begins.
+5. **Inference** is only step 1: no loss, no gradients, no updates.
+
+A hand-checkable example is in [Section 3](#3-the-big-idea-in-plain-words); each step is built up in code in [Section 5](#5-step-by-step-with-real-examples).
+
+### A CNN, step by step
+
+<p align="center"><img src="docs/img/cnn-dataflow.svg" alt="Digit CNN: 1x28x28 input, convolution, ReLU, max pooling, convolution, ReLU, max pooling, dense layers, 10 scores" width="100%"></p>
+
+The diagram is the real digit model (27,562 weights; the shapes are the layer table in [`docs/logs/mnist-cnn-aug-8-epochs.log`](docs/logs/mnist-cnn-aug-8-epochs.log)):
+
+- **Convolution** slides a small filter over the image. The same few weights are reused everywhere, so the layer needs 80 weights for 8 filters instead of one weight per pixel.
+- **ReLU** keeps positive responses and zeroes the rest, which lets stacked layers learn curved decision boundaries.
+- **Max pooling (2×2)** keeps the strongest value in every 2×2 window, so spatial size halves (26→13, then 11→5) while the strongest feature responses survive. Fewer positions means fewer weights and more tolerance to small shifts.
+- **Deeper convolution** works on pooled maps, so each value reflects a larger patch of the digit: from strokes and edges towards parts of digits.
+- **Dense layers** combine the 16×5×5 = 400 values into 64 features and then 10 class scores; the largest score is the prediction. There is no separate flatten layer: MiniDL stores a batch as `N × (C·H·W)`.
+- **Backward:** the loss gradient enters at the 10 scores and returns through every layer. Max pooling sends the gradient only to the position that was the maximum; convolution and dense layers also store weight gradients.
+
+### LSTM and Transformer
+
+```mermaid
+flowchart LR
+    subgraph LSTM["LSTM layer: loops over time steps (full backpropagation through time)"]
+        direction LR
+        X1["x at step t"] --> G["Gates computed from x and previous hidden state: input, forget, output, candidate"]
+        H0["h and c from step t-1"] --> G
+        G --> C1["New cell state c"]
+        G --> H1["New hidden state h"]
+        C1 --> NEXT["to step t+1"]
+        H1 --> NEXT
+    end
+```
+
+```mermaid
+flowchart TB
+    subgraph TR["Transformer as built in CharTransformerDemo (pre-norm)"]
+        direction TB
+        T0["Token ids"] --> E["Embedding: token vector + position vector"]
+        E --> B1["Residual block 1: LayerNorm then CausalSelfAttention, added back to the input"]
+        B1 --> B2["Residual block 2: LayerNorm then Dense 4D, GELU, Dense D, added back to the input"]
+        B2 --> R["Repeat for each transformer layer"]
+        R --> LN["Final LayerNorm"]
+        LN --> OUT["Dense to vocabulary scores, or TiedOutput sharing the embedding table"]
+    end
+```
+
+- **LSTM** (`LSTM.java`) carries a hidden state and a cell state through a sequence, so what it read earlier can influence later steps. It can return the last output or the whole sequence. In the test suite it learns a memory task (99%).
+- **Causal self-attention** (`CausalSelfAttention.java`): every token compares its query with the keys of earlier tokens (never later ones), turns the scores into weights with softmax and mixes their values. Several heads do this side by side. A test proves the future cannot leak into earlier predictions. The `T × T` attention table is not stored; backward recomputes it.
+- The Transformer is a **stack of `Residual`, `TokenWise`, `LayerNorm`, `Dense` and `CausalSelfAttention` layers**, not a separate engine, so it trains with the same loop. See [Step 23](#step-23-attention-and-a-tiny-transformer-embedding-causalselfattention-tokenwise-reshape).
+
+### Autograd: gradients without hand-written backward
+
+```mermaid
+flowchart LR
+    A["Var x and Var w: values + empty grads"] --> B["x.matmul(w)"] --> C["relu()"] --> D["mseLoss(target)"]
+    D -->|"loss.backward(): visit the graph in reverse order"| C
+    C -->|"each node adds its share to its parents' grad"| B
+    B --> E["w.grad is filled in"]
+```
+
+`Var` records every operation with its inputs and a small function that adds that operation's share of the gradient to its parents. `loss.backward()` visits the recorded graph in reverse topological order. `AutoLayer` / `AutoLayers` wrap such code as ordinary layers, so hand-written and autograd layers can be mixed in one `Sequential`. A transformer built only from autograd layers reproduces the hand-written transformer's loss and gradients (worst gradient differs by about 8×10⁻⁷ of the gradient size; see [Step 31](#step-31-layers-written-with-autograd-autolayer-autolayers)).
+
+### Quantization, saving, loading and serving
+
+```mermaid
+flowchart LR
+    TR["Trained float32 model"] --> SV["ModelIO: text or binary file / SafeTensors"]
+    SV --> LD["Load into Sequential"]
+    LD --> Q["Quantizer: bfloat16, int8 or int4"]
+    Q --> PRED["Prediction-only layers (backward throws)"]
+    LD --> SRV
+    PRED --> SRV["ModelServer: queue, workers with their own model copy, dynamic batches"]
+    SRV --> API["REST: /predictions/name, /models, /metrics"]
+```
+
+Quantized layers (`QuantizedDense`, `QuantizedConv2D`, `QuantizedDense4`, `BF16Dense`) store weights in fewer bits and are for **prediction only**. They shrink model files; they are not automatically faster (the README's [efficiency section](#6-efficiency-less-memory-more-speed) measured them slower than the SIMD float32 path). The server collects requests into one matrix and runs one forward pass per batch ([Section 19](#19-model-server-phase-6)).
+
+### Handwriting recognition: from pixels to a character
+
+<p align="center"><img src="docs/img/handwriting-pipeline.svg" alt="Handwriting inference: canvas, crop, resize and centre, 28x28 input tensor, hidden layers, output scores, predicted character; training adds loss, backpropagation and an optimizer" width="100%"></p>
+
+- **Pixels become numbers.** The browser canvas is sent to Java; `DigitPreprocess` crops to the ink and resizes it to match the training data (digits: longest side 20 px, centred by centre of mass; letters: 24 px, centred by bounding box) inside a 28×28 grid. Each pixel becomes a value between 0 and 1 in the input tensor.
+- **Hidden layers.** The convolution, pooling and dense layers of the chosen model (digits, letters, 36, 52 or 62 classes) transform the tensor into features and then into one score per class.
+- **Prediction.** `DigitRecognizer` takes the highest score (optionally averaged over four 1-pixel shifts); the page also shows the six best candidates.
+- **Learning.** Training used the loop above: a loss compares scores with the true label and backpropagation adjusts the weights. The live app only runs the forward pass, except for the optional *teach it* feature, which takes a few small training steps on a corrected drawing.
+- **Open it:** [handwriting application](https://manishn1877.github.io/minidl-java/handwriting.html) (existing application, linked, not duplicated). Details in [Section 17](#17-handwriting-recognition-web-app-digits-and-letters) and [Section 22](#22-capital-and-small-letters-and-the-new-writing-modes-140).
+
+### The Java camera feature
+
+<p align="center"><img src="docs/img/camera-pipeline.svg" alt="Camera pipeline: webcam, browser frame capture, JPEG encoding, HTTP POST to the local Java server, HandTracker image processing, JSON result, browser overlay" width="100%"></p>
+
+```mermaid
+sequenceDiagram
+    participant Cam as Webcam
+    participant Web as Browser (camera.html)
+    participant Srv as Local Java server
+    participant HT as HandTracker
+    Cam->>Web: live video
+    Web->>Web: draw frame at 320 px wide, encode JPEG quality 0.7
+    Web->>Srv: POST api/hand (JPEG bytes, X-MiniDL header)
+    Srv->>HT: decode image, process(frame, time, zone)
+    HT-->>Srv: hands, palm, tips, hull, outline, rejected blobs, ms
+    Srv-->>Web: JSON
+    Web->>Web: draw overlay, pen logic, FPS
+```
+
+**What actually happens** (verified in `web/camera.html`, `HandwritingServer.java` and `HandTracker.java`):
+
+1. The browser opens the webcam (the JDK has no webcam API) and copies a frame onto a canvas 320 px wide.
+2. The canvas is encoded as JPEG (quality 0.7) and the bytes are POSTed to `api/hand` on the local Java server, at most about once per 60 ms. Pictures over 3 MB or 2.5 million pixels are refused before decoding.
+3. Java decodes the JPEG and `HandTracker` works on pixels, not on a neural network:
+   - **Skin mask:** a hue/saturation histogram learned from your palm (9 calibration squares), or a general YCrCb skin rule; smoothed, thresholded, eroded and dilated.
+   - **Background learning (key B):** 15 hand-free frames become a per-pixel mean and spread; afterwards only *new* regions can be hands, so a resting face, wall or shelf is background. Without it, **wave to start** requires a skin blob to move before it becomes a hand.
+   - **Rejection with reasons:** a blob with 2 or more enclosed holes (eyes, mouth) is face-like, a blob over 30% of the picture or touching 3 edges is a wall, a sliver with no palm is an edge. Rejected blobs are returned and drawn dashed grey with the reason.
+   - **Hand geometry:** connected blobs → palm circle (distance transform) → traced outline → Andrew's convex hull → convexity defects (valleys) → fingertips (far from the palm, narrow near the tip, not on the picture border) → finger count 0 to 5.
+   - **Tracking:** hands keep their slot between frames; a Kalman filter (`Kalman1D`) smooths the pointer, estimates speed and coasts for a few frames when the hand is lost.
+4. Java returns JSON (hands, tips, hull, valleys, outline, rejected, processing time) and the browser draws the overlay.
+
+**Why it is interesting:** the browser only provides the camera and the canvas; every image-processing decision is made by Java code in this repository, with no Python or OpenCV process. It is a classical computer-vision pipeline, **not a neural network**, which is why it cannot tell which finger is which or recognise thumbs-up or OK signs.
+
+**Air-writing and its link to handwriting recognition.** In *Draw* mode one finger draws, two fingers move without drawing, a fist lifts the pen and an open palm held for 1.5 s clears. The strokes are drawn on a canvas by the browser; when you stop, the camera page sends that drawing to `api/predict` (`mode`, optional test-time augmentation) and the **handwriting CNN** reads it. So the tracker produces the pen position and the CNN produces the character: two separate stages.
+
+**Android:** the repository contains **no Android implementation**. Only the browser + local Java server workflow above exists. A native Android client would be a future integration (it would need its own camera capture and transport).
+
+Open the [camera application](https://manishn1877.github.io/minidl-java/camera.html) (needs the local Java server). Full API, limits and tests: [Section 23](#23-finger-tracking-with-the-camera-phase-7).
+
+---
+
+## Measured results
+
+> **How to read these numbers.** Each row says where it comes from. "Maintainer run" means a result recorded by the project maintainer on their own machine (the raw logs are not all in the repository). Automated tests are reproducible by anyone with `./run.sh`. Training times depend on the machine.
+
+### Handwriting models (maintainer runs, held-out test sets)
+
+| Model | Classes | Weights | Train time | Test accuracy |
+|---|---:|---:|---:|---:|
+| Digits (MNIST) | 10 | 27,562 | 103 s | **99.02%** |
+| Letters A–Z (EMNIST) | 26 | 110,682 | 427 s | **93.71%** |
+| Digits + letters | 36 | 111,972 | 1,176 s | **93.60%** |
+| Upper + lower case letters | 52 | 168,628 | 448 s | **85.23%** |
+| Digits + upper + lower | 62 | 170,558 | 957 s | **86.02%** |
+
+The 99.02% digits figure is consistent with the confusion matrix on the [results dashboard](https://manishn1877.github.io/minidl-java/report.html) (9,902 of 10,000 test digits). A separate, longer augmented run documented in [Section 6](#6-efficiency-less-memory-more-speed) and [Section 8](#8-the-other-demos-including-real-mnist) reached 99.19%, and the checked-in log [`mnist-cnn-aug-8-epochs.log`](docs/logs/mnist-cnn-aug-8-epochs.log) shows 98.90%. These are different training runs of the same architecture, which gives a feel for run-to-run variation: about 0.3 percentage points between the lowest and the highest.
+
+### Other experiments
+
+| Experiment | Result | Source |
+|---|---|---|
+| CIFAR-10 colour photos, 156,074-weight CNN, 8 epochs | 70.64% test accuracy (random: 10%) | README, [Step 32](#step-32-cifar-10-colour-photos-cifarloader-cifardemo) |
+| Character Transformer on Tiny Shakespeare, 3,000 steps | 2.39 bits per character (random: 6.02) | README, [Section 8](#8-the-other-demos-including-real-mnist) |
+| ResNet on MNIST, 4 epochs, 12,000 training images | 97.60% | [`mnist-resnet-4-epochs-12000-images.log`](docs/logs/mnist-resnet-4-epochs-12000-images.log) |
+| Autograd transformer vs hand-written transformer | worst gradient differs by about 8×10⁻⁷ | README Step 31, test suite |
+
+### Quantization of the digit CNN
+
+Three recorded runs of the same architecture. All three show the same pattern: roughly the same accuracy at a fraction of the size.
+
+| Format | Size | Maintainer results report | README Section 6 (augmented run) | Checked-in log (8-epoch run) |
+|---|---:|---:|---:|---:|
+| float32 | 107.7 KB | 99.02% | 99.19% | 98.90% |
+| bfloat16 | 56.4 KB | 99.02% | 99.19% | 98.91% |
+| int8 | 27.6 KB | 98.99% | 99.17% | 98.90% |
+| int4 (group 32) | 17.8 KB | 98.83% | 99.10% | 98.92% |
+
+### Camera tracker: controlled tests, not real-world accuracy
+
+| Check | Result | Kind of evidence |
+|---|---|---|
+| Counting fingers on drawn hands, JPEG-compressed (4 skin tones, 3 image sizes, 0 to 5 fingers) | 72 / 72 correct | Automated, synthetic images |
+| Empty pictures | 0 hands invented | Automated, synthetic images |
+| Time per picture | about 5 ms typical, 24 ms worst case | Measured in the 1.5.0 development run |
+| Throughput through the page | 13 FPS | Simulated browser against the real server |
+| Drawn room with wooden wall, shelf, face and hand | only the hand is found | Automated, synthetic images |
+| Real webcam, real face and room | exercised manually by the maintainer; **no measured accuracy** | Qualitative only |
+
+The synthetic tests do **not** prove accuracy with every real camera, light, skin tone or background.
+
+### Test suite and CI
+
+- `./run.sh` compiles the library, then runs the suite twice (portable kernels, then Vector API kernels). The suite currently prints **332 passed, 0 failed** (verified for this documentation update on JDK 21).
+- GitHub Actions runs `./run.sh`, `./build-jar.sh` and a jar check on **Java 17 and 21**; both jobs passed on the camera PR #7.
+
+Full tables, charts, the PyTorch comparison (different machines; read its caveats), training curves and the confusion matrix: **[open the results dashboard](https://manishn1877.github.io/minidl-java/report.html)**.
+
+## Quick start in one minute
+
+You need a JDK 17 or newer (with `javac`).
+
+```bash
+git clone https://github.com/manishn1877/minidl-java.git
+cd minidl-java
+./run.sh                        # compile, run all tests (twice) and the first demos
+./build-jar.sh                  # dist/minidl-1.5.1.jar (+ sources and javadoc jars)
+
+java -jar dist/minidl-1.5.1.jar help        # list commands
+./run-web.sh                    # handwriting app on http://localhost:8080
+java -jar dist/minidl-1.5.1.jar camera      # camera app on http://localhost:8080/camera
+```
+
+With Maven (no dependencies): `mvn verify` compiles, runs the tests and builds the jars. More: [Quick start](#2-quick-start), [Use it as a library](#18-use-it-as-a-library-jar-and-maven), [Contributing](CONTRIBUTING.md).
+
+## Where to go next
+
+| I want to... | Go to |
+|---|---|
+| Learn how each part is built, with numbers | [Step-by-step tutorial](#5-step-by-step-with-real-examples) |
+| Find a file | [Project map](#4-project-map) |
+| Use MiniDL in my code | [Recipes](#9-use-it-in-your-own-project) |
+| Add a layer | [Add your own layer](#10-add-your-own-layer) |
+| See honest limits | [Limits](#12-limits-be-honest-about-these) |
+| See every result and test | [Results dashboard](https://manishn1877.github.io/minidl-java/report.html) |
+| Contribute | [CONTRIBUTING.md](CONTRIBUTING.md) |
+
+---
+
+## About this project: the original overview
+
+*Kept from earlier releases. Counts such as the number of tests were updated in 1.5.1; each result keeps the setting it was measured with.*
 
 Built from scratch. **No libraries. No frameworks.** Just Java 17+.
 Tensors, backpropagation, automatic differentiation, optimizers, layers (dense, convolution, attention), a full training loop, data loaders, data augmentation, and work on both speed and memory: the same ideas inside PyTorch, TensorFlow and DL4J, but small enough to read in a weekend.
@@ -12,13 +291,15 @@ Tensors, backpropagation, automatic differentiation, optimizers, layers (dense, 
 - **16-bit mixed-precision training** with loss scaling (FP16 and bfloat16): activations stored in 16 bits cut the memory held for backprop by 2.5x (plain network) to 5.2x (CNN).
 - **CIFAR-10 colour photos**: a 156,074-weight CNN reaches **70.64%** on the 10,000 unseen test photos (random guessing is 10%).
 - Dilated and grouped (depthwise) convolution, N-dimensional tensors with broadcasting, and shape inference that catches wrong layer sizes before training.
-- 171 automated tests, run twice (portable kernels and Vector API kernels), including numerical gradient checks for every layer type, attention compared with a plain double-precision version, a proof that the transformer cannot peek at future characters, and exhaustive checks of the 16-bit number formats.
+- 332 automated tests (171 when this overview was first written), run twice (portable kernels and Vector API kernels), including numerical gradient checks for every layer type, attention compared with a plain double-precision version, a proof that the transformer cannot peek at future characters, and exhaustive checks of the 16-bit number formats.
 
 > Why this exists: anyone can call `model.fit()`. This project shows you know **what happens inside** `fit()`.
 
 ---
 
 ## Table of contents
+
+*Sections 17 to 23 appear at the end of this file; the visual overview above comes first.*
 
 1. [Does this already exist?](#1-does-this-already-exist)
 2. [Quick start](#2-quick-start)
@@ -36,6 +317,13 @@ Tensors, backpropagation, automatic differentiation, optimizers, layers (dense, 
 14. [Troubleshooting](#14-troubleshooting)
 15. [Glossary](#15-glossary)
 16. [Tests](#16-tests)
+17. [Handwriting recognition web app](#17-handwriting-recognition-web-app-digits-and-letters)
+18. [Use it as a library, jar and Maven](#18-use-it-as-a-library-jar-and-maven)
+19. [Model server](#19-model-server-phase-6)
+20. [PyTorch interop with SafeTensors](#20-pytorch-interop-in-java-only-safetensors-phase-6)
+21. [Website and GitHub Pages](#21-website-and-github-pages)
+22. [Capital and small letters, new writing modes](#22-capital-and-small-letters-and-the-new-writing-modes-140)
+23. [Finger tracking with the camera](#23-finger-tracking-with-the-camera-phase-7)
 
 ---
 
@@ -52,7 +340,7 @@ So nobody should call this "the first". What makes *this* project worth showing:
 | Many small repos | MiniDL |
 |---|---|
 | One network, XOR demo | A reusable library: layers, losses, optimizers, schedules, trainer |
-| "Trust me, backprop works" | **Gradient checks** prove it, and 171 tests guard it |
+| "Trust me, backprop works" | **Gradient checks** prove it, and 332 tests guard it |
 | Toy data only | **99.19% on real MNIST** with a convolutional network (held-out test set), plus a transformer that writes text |
 | Slow and memory hungry, and says so | Measured speed **and memory** work with a benchmark you can re-run (section 6): float32, byte-sized data, int8 models |
 | Code only | A README that explains every step with numbers you can check by hand |
@@ -70,7 +358,7 @@ The honest pitch: *"I built a small deep learning library to understand how trai
 You need a JDK (Java 17 or newer) with `javac`.
 
 ```bash
-./run.sh                 # compile + 171 tests (twice) + demos (about 13 seconds)
+./run.sh                 # compile + 332 tests (twice) + demos (about 13 seconds)
 ```
 
 Or by hand:
@@ -78,7 +366,7 @@ Or by hand:
 ```bash
 mkdir out
 javac -d out src/minidl/*.java
-java -cp out minidl.Tests       # 171 tests
+java -cp out minidl.Tests       # 332 tests
 java -cp out minidl.Main        # demos 1-4
 java -cp out minidl.Benchmark   # speed + memory test
 
@@ -222,7 +510,17 @@ All code is in `src/minidl/`.
 | `CharTransformerDemo.java` | Tiny GPT-style text generator | Sequence-model example |
 | `Benchmark.java` | Speed, memory and int8 tests | Numbers, not feelings |
 | `Main.java` | Runs demos 1-4 | Start here |
-| `Tests.java` | 171 tests, no JUnit needed | Safety net |
+| `Tests.java` | 332 tests, no JUnit needed | Safety net |
+| `HandTracker.java`, `Kalman1D.java` | Camera hand tracking: skin mask, background learning, face/wall rejection, palm, hull, fingertips, Kalman-smoothed pointer (image processing, no neural network) | The camera brain (section 23) |
+| `CameraApp.java` | Starts the server and opens the camera page | One command for the camera |
+| `HandwritingServer.java`, `DigitPreprocess.java`, `DigitRecognizer.java`, `LetterCase.java` | Local web server and the recognition pipeline of the handwriting app | Draw, crop, read (sections 17 and 22) |
+| `EmnistLoader.java`, `EmnistDemo.java`, `Alnum.java`, `AlnumDemo.java` | Letters and mixed digit/letter models | More than digits |
+| `ModelServer.java`, `ModelPool.java`, `MiniJson.java` | HTTP model server with batching, workers and metrics | Serve a model (section 19) |
+| `SafeTensors.java` | Read and write PyTorch's safetensors files in Java | Weights in and out (section 20) |
+| `LSTM.java`, `BatchNorm2D.java`, `ResNet.java`, `BpeTokenizer.java`, `TiedOutput.java`, `TokenSource.java` | Recurrent layer, per-channel batch norm, ResNet builder, BPE tokens, weight tying | Phase 4 layers |
+| `SiteBuilder.java`, `Plot.java` | Builds the GitHub Pages files; draws training curves as SVG | The website |
+| `docs/` | GitHub Pages site (`index.html`, `handwriting.html`, `camera.html`, `report.html`), `img/` diagrams, `logs/` | Published pages |
+| `report.html` | The results dashboard (identical copy in `docs/report.html`) | Results, tests, limits |
 
 Also: `run.sh` (build, test in both kernel modes, demo), `get-mnist.sh`, `.github/workflows/ci.yml` (runs the tests on every push once the project is on GitHub), `LICENSE` (MIT).
 
@@ -1731,7 +2029,7 @@ Done items are ticked. Phases 1 to 3 are complete; Phases 4 to 6 are partly done
 
 ## 16. Tests
 
-`java -cp out minidl.Tests` runs **171 checks, all passing**. `run.sh` runs the suite twice, once with the portable kernels and once with the Vector API kernels, so both paths are tested.
+`java -cp out minidl.Tests` runs **332 checks, all passing** (171 when the categories below were first written; the later camera, server, SafeTensors, locking and letter-case tests are described in sections 17 to 23 and in `CHANGELOG.md`). `run.sh` runs the suite twice, once with the portable kernels and once with the Vector API kernels, so both paths are tested.
 
 - **Maths and kernels:** matmul matches hand-checked values and the textbook version; `A^T.B` and `A.B^T` match; multi-thread equals single-thread; **the Vector API kernels match the textbook multiply on 10 awkward shapes** (1x1, odd sizes, 64x784x128, ...); shape mismatches give clear errors
 - **Gradient checks** (float32 tolerance): Dense with Tanh, ReLU, LeakyReLU, GELU, Sigmoid; BatchNorm, LayerNorm; SoftmaxCrossEntropy, BCEWithLogits, MAE; Conv2D (stride, padding, stacked); **dilated, grouped and depthwise-separable convolution**; max and average pooling; a Residual block; the whole mini transformer
@@ -1766,7 +2064,7 @@ java -jar dist/minidl-1.5.1.jar help # commands: demo, tests, mnist, emnist, cif
 In your own project, put `minidl-1.5.1.jar` on the classpath (`javac -cp minidl-1.5.1.jar MyApp.java`) and `import minidl.*;`.
 With Maven: `mvn verify` compiles, runs the test suite and builds the jars (`pom.xml`, no dependencies); `mvn install` puts it in your local repository, then:
 ```xml
-<dependency><groupId>io.github.manishn1877</groupId><artifactId>minidl</artifactId><version>1.2.0</version></dependency>
+<dependency><groupId>io.github.manishn1877</groupId><artifactId>minidl</artifactId><version>1.5.1</version></dependency>
 ```
 Quality gates: compiles with `-Xlint:all` without a single warning, javadoc has no errors (`-Xdoclint:all,-missing`), CI runs on Java 17 and 21. Model files from outside are checked: a damaged or hostile file gives an `IOException` with a clear message, never a crash or a giant memory allocation.
 
@@ -1798,7 +2096,7 @@ Limits: one user at a time is the intended use (corrections change the one share
 
 **Digits AND letters in one model (36 classes: 0-9, A-Z).** `./train-all.sh` also trains `alnum-cnn.bin` (`AlnumDemo`), and `./run-web.sh all` opens the page with it, so one drawing like `K7B2` is read in one go. `Alnum` puts MNIST digits and EMNIST letters into one shuffled data set, re-making every digit in the EMNIST style so the model sees one kind of picture. Pairs that look the same (0/O, 1/I, 2/Z, 5/S, 8/B) can only be guessed from the shape and the writer's habit, so expect a few more mix-ups than with the two separate models. If you know it is a number, use the digits page.
 
-Files: `DigitPreprocess.java`, `DigitRecognizer.java`, `HandwritingServer.java`, `EmnistLoader.java`, `EmnistDemo.java`, `Alnum.java`, `AlnumDemo.java`, `train-all.sh`, `web/index.html`, `run-web.sh`, `get-emnist.sh`. the full suite is 331 tests.
+Files: `DigitPreprocess.java`, `DigitRecognizer.java`, `HandwritingServer.java`, `EmnistLoader.java`, `EmnistDemo.java`, `Alnum.java`, `AlnumDemo.java`, `train-all.sh`, `web/index.html`, `run-web.sh`, `get-emnist.sh`. the full suite is now 332 tests.
 
 ## 19. Model server (Phase 6)
 
@@ -1854,6 +2152,8 @@ The handwriting page is `web/index.html`; the Java server serves it. GitHub Page
 1. Turn on Pages: repository Settings, Pages, branch `main`, folder `/docs`. Build the site files with `java -jar dist/minidl-1.5.1.jar site` and commit `docs/`.
 2. On your computer run `./run-web.sh` (or `java -jar dist/minidl-1.5.1.jar web`).
 3. Open the Pages address. The page finds the server at `http://localhost:8080` (or the address you type and press connect).
+
+Files published from `docs/`: `index.html` (project overview, preserved by `SiteBuilder`), `handwriting.html` and `camera.html` (copies of `web/index.html` and `web/camera.html`, rebuilt by `site`), `report.html` (the results dashboard, identical to the root `report.html`; edit both together), `img/` (architecture diagrams used by this README), `logs/` and `mnist-training.svg`.
 
 Problems fixed in 1.3.0 (found by reading the page against how Pages works; if you saw others, tell me what you saw):
 - Every request used an absolute path (`/api/...`), which on a project page (`user.github.io/minidl-java/`) points to the wrong place. Paths are now relative.

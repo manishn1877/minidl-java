@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800" role="img" aria-labelledby="t d">
+<title id="t">MiniDL architecture overview</title>
+<desc id="d">Data loaders feed tensors, layers compute predictions, a loss and backward pass (hand-written or autograd) produce gradients, optimizers update parameters; trained models are saved, optionally quantized and served; the handwriting and camera applications sit on top.</desc>
+<defs><marker id="arp" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0L9 3L0 6Z" fill="#a78bfa"/></marker><marker id="arc" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0L9 3L0 6Z" fill="#67e8f9"/></marker><marker id="arg" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0L9 3L0 6Z" fill="#86efac"/></marker><marker id="ara" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0L9 3L0 6Z" fill="#fcd34d"/></marker><marker id="arr" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0L9 3L0 6Z" fill="#fda4af"/></marker><marker id="arm" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0L9 3L0 6Z" fill="#97a7bd"/></marker></defs>
+<rect width="1200" height="800" rx="22" fill="#070a12"/>
+<text x="40" y="52" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="26" font-weight="800" fill="#eef3fb" text-anchor="start">MiniDL, from tensors to applications</text>
+<text x="40" y="78" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="14" font-weight="400" fill="#97a7bd" text-anchor="start">Pure Java 17+, no external ML libraries. Each class named below exists in src/minidl/.</text>
+<rect x="30" y="100" width="1140" height="330" rx="16" fill="#0e1522" stroke="#a78bfa" stroke-width="1.5"/>
+<text x="48" y="126" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="13" font-weight="700" fill="#a78bfa" text-anchor="start">TRAINING CORE</text>
+<rect x="50" y="150" width="190" height="110" rx="12" fill="#111c2e" stroke="#26344b" stroke-width="2"/>
+<text x="145.0" y="193.0" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="16" font-weight="700" fill="#eef3fb" text-anchor="middle">Data</text>
+<text x="145.0" y="213.0" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="12.5" font-weight="400" fill="#97a7bd" text-anchor="middle">MnistLoader · EmnistLoader</text>
+<text x="145.0" y="230.0" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="12.5" font-weight="400" fill="#97a7bd" text-anchor="middle">CifarLoader · CharSource</text>
+<text x="145" y="288" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="11.5" font-weight="400" fill="#97a7bd" text-anchor="middle">ByteSource · MappedSource</text>
+<text x="145" y="305" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="11.5" font-weight="400" fill="#97a7bd" text-anchor="middle">AugmentedSource</text>
+<rect x="262" y="150" width="190" height="110" rx="12" fill="#111c2e" stroke="#67e8f9" stroke-width="2"/>
+<text x="357.0" y="193.0" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="16" font-weight="700" fill="#eef3fb" text-anchor="middle">Tensor / NDTensor</text>
+<text x="357.0" y="213.0" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="12.5" font-weight="400" fill="#97a7bd" text-anchor="middle">float32 arrays + shapes</text>
+<text x="357.0" y="230.0" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="12.5" font-weight="400" fill="#97a7bd" text-anchor="middle">GemmKernel (+ Vector API)</text>
+<rect x="474" y="150" width="190" height="110" rx="12" fill="#111c2e" stroke="#67e8f9" stroke-width="2"/>
+<text x="569.0" y="193.0" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="16" font-weight="700" fill="#eef3fb" text-anchor="middle">Layers</text>
+<text x="569.0" y="213.0" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="12.5" font-weight="400" fill="#97a7bd" text-anchor="middle">Dense · Conv2D · pooling</text>
+<text x="569.0" y="230.0" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="12.5" font-weight="400" fill="#97a7bd" text-anchor="middle">Norm · LSTM · Attention</text>
+<rect x="686" y="150" width="190" height="110" rx="12" fill="#111c2e" stroke="#fcd34d" stroke-width="2"/>
+<text x="781.0" y="193.0" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="16" font-weight="700" fill="#eef3fb" text-anchor="middle">Loss</text>
+<text x="781.0" y="213.0" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="12.5" font-weight="400" fill="#97a7bd" text-anchor="middle">SoftmaxCrossEntropy</text>
+<text x="781.0" y="230.0" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="12.5" font-weight="400" fill="#97a7bd" text-anchor="middle">MSE · MAE · BCEWithLogits</text>
+<rect x="898" y="150" width="220" height="110" rx="12" fill="#111c2e" stroke="#86efac" stroke-width="2"/>
+<text x="1008.0" y="193.0" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="16" font-weight="700" fill="#eef3fb" text-anchor="middle">Optimizer</text>
+<text x="1008.0" y="213.0" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="12.5" font-weight="400" fill="#97a7bd" text-anchor="middle">SGD · Adam / AdamW · RMSProp</text>
+<text x="1008.0" y="230.0" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="12.5" font-weight="400" fill="#97a7bd" text-anchor="middle">Schedule · GradClip</text>
+<path d="M240 205 L258 205" stroke="#67e8f9" stroke-width="2.5" fill="none" marker-end="url(#arc)"/>
+<path d="M452 205 L470 205" stroke="#67e8f9" stroke-width="2.5" fill="none" marker-end="url(#arc)"/>
+<path d="M664 205 L682 205" stroke="#67e8f9" stroke-width="2.5" fill="none" marker-end="url(#arc)"/>
+<path d="M876 205 L894 205" stroke="#67e8f9" stroke-width="2.5" fill="none" marker-end="url(#arc)"/>
+<path d="M780 262 L780 330 L570 330 L570 266" stroke="#fda4af" stroke-width="2.5" fill="none" stroke-dasharray="7 6" marker-end="url(#arr)"/>
+<text x="675" y="350" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="12.5" font-weight="600" fill="#fda4af" text-anchor="middle">backward: gradients flow in reverse, layer by layer (Layer.backward)</text>
+<path d="M1008 262 L1008 378 L570 378 L570 266" stroke="#86efac" stroke-width="2.5" fill="none" stroke-dasharray="7 6" marker-end="url(#arg)"/>
+<text x="790" y="398" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="12.5" font-weight="600" fill="#86efac" text-anchor="middle">optimizer writes new values into every Param</text>
+<text x="50" y="340" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="12.5" font-weight="700" fill="#97a7bd" text-anchor="start">Gradients come from</text>
+<text x="50" y="359" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="12.5" font-weight="400" fill="#97a7bd" text-anchor="start">hand-written backward()</text>
+<text x="50" y="378" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="12.5" font-weight="400" fill="#97a7bd" text-anchor="start">or autograd (Var / AutoLayer).</text>
+<text x="50" y="411" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="12.5" font-weight="400" fill="#97a7bd" text-anchor="start">Both are checked against numerical gradients.</text>
+<rect x="30" y="450" width="1140" height="150" rx="16" fill="#0e1522" stroke="#67e8f9" stroke-width="1.5"/>
+<text x="48" y="476" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="13" font-weight="700" fill="#67e8f9" text-anchor="start">MODEL LIFECYCLE</text>
+<rect x="60" y="490" width="190" height="90" rx="12" fill="#111c2e" stroke="#26344b" stroke-width="2"/>
+<text x="155.0" y="523.0" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="16" font-weight="700" fill="#eef3fb" text-anchor="middle">Save / load</text>
+<text x="155.0" y="543.0" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="12.5" font-weight="400" fill="#97a7bd" text-anchor="middle">ModelIO text + binary</text>
+<text x="155.0" y="560.0" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="12.5" font-weight="400" fill="#97a7bd" text-anchor="middle">SafeTensors (PyTorch layout)</text>
+<rect x="300" y="490" width="190" height="90" rx="12" fill="#111c2e" stroke="#fcd34d" stroke-width="2"/>
+<text x="395.0" y="523.0" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="16" font-weight="700" fill="#eef3fb" text-anchor="middle">Quantize</text>
+<text x="395.0" y="543.0" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="12.5" font-weight="400" fill="#97a7bd" text-anchor="middle">bfloat16 · int8 · int4</text>
+<text x="395.0" y="560.0" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="12.5" font-weight="400" fill="#97a7bd" text-anchor="middle">(inference only)</text>
+<rect x="540" y="490" width="190" height="90" rx="12" fill="#111c2e" stroke="#26344b" stroke-width="2"/>
+<text x="635.0" y="523.0" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="16" font-weight="700" fill="#eef3fb" text-anchor="middle">Serve</text>
+<text x="635.0" y="543.0" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="12.5" font-weight="400" fill="#97a7bd" text-anchor="middle">ModelServer + ModelPool</text>
+<text x="635.0" y="560.0" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="12.5" font-weight="400" fill="#97a7bd" text-anchor="middle">batching · metrics · REST</text>
+<rect x="780" y="490" width="190" height="90" rx="12" fill="#111c2e" stroke="#86efac" stroke-width="2"/>
+<text x="875.0" y="523.0" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="16" font-weight="700" fill="#eef3fb" text-anchor="middle">Predict</text>
+<text x="875.0" y="543.0" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="12.5" font-weight="400" fill="#97a7bd" text-anchor="middle">forward pass only</text>
+<text x="875.0" y="560.0" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="12.5" font-weight="400" fill="#97a7bd" text-anchor="middle">no backward, no updates</text>
+<path d="M250 535 L296 535" stroke="#67e8f9" stroke-width="2.5" fill="none" marker-end="url(#arc)"/>
+<path d="M490 535 L536 535" stroke="#67e8f9" stroke-width="2.5" fill="none" marker-end="url(#arc)"/>
+<path d="M730 535 L776 535" stroke="#67e8f9" stroke-width="2.5" fill="none" marker-end="url(#arc)"/>
+<text x="1000" y="520" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="13" font-weight="700" fill="#97a7bd" text-anchor="start">Trained weights</text>
+<text x="1000" y="540" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="13" font-weight="400" fill="#97a7bd" text-anchor="start">leave the training</text>
+<text x="1000" y="560" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="13" font-weight="400" fill="#97a7bd" text-anchor="start">loop here.</text>
+<rect x="30" y="620" width="1140" height="160" rx="16" fill="#0e1522" stroke="#a78bfa" stroke-width="1.5"/>
+<text x="48" y="646" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="13" font-weight="700" fill="#a78bfa" text-anchor="start">APPLICATIONS BUILT ON THE LIBRARY</text>
+<rect x="60" y="660" width="500" height="100" rx="12" fill="#111c2e" stroke="#a78bfa" stroke-width="2"/>
+<text x="310.0" y="698.0" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="16" font-weight="700" fill="#eef3fb" text-anchor="middle">Handwriting recognition</text>
+<text x="310.0" y="718.0" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="12.5" font-weight="400" fill="#97a7bd" text-anchor="middle">HandwritingServer · DigitPreprocess · DigitRecognizer</text>
+<text x="310.0" y="735.0" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="12.5" font-weight="400" fill="#97a7bd" text-anchor="middle">CNN models: digits, letters, 36 / 52 / 62 classes</text>
+<rect x="620" y="660" width="500" height="100" rx="12" fill="#111c2e" stroke="#67e8f9" stroke-width="2"/>
+<text x="870.0" y="698.0" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="16" font-weight="700" fill="#eef3fb" text-anchor="middle">Camera finger tracking</text>
+<text x="870.0" y="718.0" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="12.5" font-weight="400" fill="#97a7bd" text-anchor="middle">HandTracker + Kalman1D (image processing, no neural net)</text>
+<text x="870.0" y="735.0" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="12.5" font-weight="400" fill="#97a7bd" text-anchor="middle">air-drawing can be recognised by a handwriting CNN</text>
+<path d="M616 710 L564 710" stroke="#a78bfa" stroke-width="2.5" fill="none" stroke-dasharray="7 6" marker-end="url(#arp)"/>
+<text x="588" y="700" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="10.5" font-weight="400" fill="#97a7bd" text-anchor="middle">drawing</text>
+</svg>
