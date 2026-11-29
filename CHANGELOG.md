@@ -1,5 +1,14 @@
 # Changelog
 
+## Dual licensing: MIT OR Apache-2.0 (no code changes)
+
+- MiniDL can now be used under either the MIT License or the Apache License 2.0, at your option. New files `LICENSE-MIT` (the previous `LICENSE`, unchanged) and `LICENSE-APACHE` (the unmodified standard text); the old `LICENSE` file was renamed to `LICENSE-MIT`.
+- SPDX identifier `MIT OR Apache-2.0` added as the first line of every Java source file, shell script, web page and the CI workflow; `pom.xml` lists both licenses.
+- Every jar (library, sources, Javadoc) now contains both license texts in `META-INF/`; CI checks this.
+- New `THIRD-PARTY-NOTICES.md`: no third-party code is bundled; credits for the projects that inspired parts of MiniDL; data sets and the trained model files are not covered by these licenses.
+- README license section and `CONTRIBUTING.md` explain the choice and that contributions are accepted under the same dual terms.
+- Releases published earlier under MIT stay under MIT for the copies already received.
+
 ## Documentation update after 1.5.1 (no code changes)
 
 - README: new visual overview at the top (architecture, forward/backward training, a CNN with its real layer shapes, LSTM, Transformer, autograd, quantization and serving, handwriting pipeline, browser-to-Java camera pipeline). The full tutorial below it is kept; stale counts (171 tests, Maven version 1.2.0) were corrected and the table of contents now lists sections 17 to 23.

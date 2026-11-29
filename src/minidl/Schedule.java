@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT OR Apache-2.0
 package minidl;
 
 /** Learning rate schedule: big steps early, small careful steps later. epoch starts at 0. */

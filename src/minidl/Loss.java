@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT OR Apache-2.0
 package minidl;
 
 /** Loss = one number saying "how wrong is the model". Lower is better. */

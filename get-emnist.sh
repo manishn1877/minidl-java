@@ -1,4 +1,5 @@
 #!/bin/sh
+# SPDX-License-Identifier: MIT OR Apache-2.0
 # Downloads the 4 EMNIST LETTERS files into ./emnist  (about 35 MB).
 # The official source is https://www.nist.gov/itl/products-and-services/emnist-dataset (one big zip, "gzip.zip").
 # This script uses a Hugging Face copy of the same files; if the download fails, take the 4

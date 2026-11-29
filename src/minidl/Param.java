@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT OR Apache-2.0
 package minidl;
 
 /** A learnable weight: its value, plus the gradient (how the loss changes if we nudge it). */

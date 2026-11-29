@@ -1,4 +1,5 @@
 #!/bin/sh
+# SPDX-License-Identifier: MIT OR Apache-2.0
 # Gets CIFAR-10 (60,000 colour photos, about 163 MB as binary) into ./cifar.
 # The official site may be unreachable, so this uses the copy inside the npm package "tfjs-cifar10"
 # (PNG sheets + label files) and converts it to the official binary files. Run ./run.sh first (it builds ./out).

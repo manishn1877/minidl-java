@@ -1,4 +1,5 @@
 #!/bin/sh
+# SPDX-License-Identifier: MIT OR Apache-2.0
 # Downloads the 4 MNIST files into ./mnist  (about 11 MB)
 set -e
 mkdir -p mnist

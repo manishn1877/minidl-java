@@ -10,7 +10,7 @@ Tensors, backpropagation, automatic differentiation, CNNs, LSTMs, Transformers, 
 ![Java 17+](https://img.shields.io/badge/Java-17%2B-ED8B00?logo=openjdk&logoColor=white)
 ![Version 1.5.1](https://img.shields.io/badge/version-1.5.1-22C55E)
 ![Dependencies 0](https://img.shields.io/badge/dependencies-0-8B5CF6)
-[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![License: MIT OR Apache-2.0](https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0-blue.svg)](#license)
 
 [**Handwriting app**](https://manishn1877.github.io/minidl-java/handwriting.html) ·
 [**Camera app**](https://manishn1877.github.io/minidl-java/camera.html) ·
@@ -522,7 +522,7 @@ All code is in `src/minidl/`.
 | `docs/` | GitHub Pages site (`index.html`, `handwriting.html`, `camera.html`, `report.html`), `img/` diagrams, `logs/` | Published pages |
 | `report.html` | The results dashboard (identical copy in `docs/report.html`) | Results, tests, limits |
 
-Also: `run.sh` (build, test in both kernel modes, demo), `get-mnist.sh`, `.github/workflows/ci.yml` (runs the tests on every push once the project is on GitHub), `LICENSE` (MIT).
+Also: `run.sh` (build, test in both kernel modes, demo), `get-mnist.sh`, `.github/workflows/ci.yml` (runs the tests on every push once the project is on GitHub), `LICENSE-MIT` and `LICENSE-APACHE` (dual license, see [License](#license)), `THIRD-PARTY-NOTICES.md`.
 
 How data flows:
 
@@ -2049,7 +2049,18 @@ Done items are ticked. Phases 1 to 3 are complete; Phases 4 to 6 are partly done
 
 ## License
 
-MIT. See `LICENSE`.
+MiniDL is dual-licensed under the **MIT License** *or* the **Apache License, Version 2.0**, at your option (SPDX: `MIT OR Apache-2.0`).
+
+- [`LICENSE-MIT`](LICENSE-MIT): the MIT License (Copyright (c) 2026 Manish Gowda N)
+- [`LICENSE-APACHE`](LICENSE-APACHE): the Apache License 2.0
+
+**You choose.** You may use, copy, modify and distribute MiniDL under the terms of either license; you do not have to comply with both. Pick the one that suits you: MIT is shorter, Apache 2.0 adds an explicit patent grant and spells out contribution terms.
+
+**If you redistribute MiniDL** (source or jar), keep the copyright notice and include the text of the license you chose. The jars built by `build-jar.sh` and Maven already contain both texts in `META-INF/`. If you change files you distribute under Apache 2.0, mark them as changed (Apache 2.0, section 4).
+
+**Contributions.** Unless you state otherwise, any contribution you intentionally submit for inclusion in MiniDL is licensed under the same dual terms, `MIT OR Apache-2.0`, without additional conditions (see [CONTRIBUTING.md](CONTRIBUTING.md)).
+
+Source files carry the SPDX identifier `SPDX-License-Identifier: MIT OR Apache-2.0`. No third-party code is bundled; credits, data sets and what is **not** covered by these licenses (the data sets MiniDL downloads, and the model weights trained on them) are listed in [`THIRD-PARTY-NOTICES.md`](THIRD-PARTY-NOTICES.md). Versions published before this dual-licensing change were released under MIT, and that grant stays valid for copies already received.
 
 Built by Manish Gowda N.
 
