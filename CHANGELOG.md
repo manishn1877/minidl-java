@@ -1,5 +1,10 @@
 # Changelog
 
+## README rebalanced (no code changes)
+
+- `README.md` is now a complete but readable overview (about 330 lines): why MiniDL exists, features, quick start with a verified example program, how it works inside (training loop, CNN with real shapes, LSTM, Transformer, autograd, quantization and serving), handwriting recognition, **a detailed ten-step explanation of the Java camera pipeline** (browser capture, JPEG, HTTP, skin mask, background learning, face/wall rejection, palm, hull, fingertips, Kalman tracking, air-writing), measured results, project structure, testing, limitations and documentation links.
+- The full tutorial stays in `docs/GUIDE.md`, the diagrams in `docs/ARCHITECTURE.md` and the detailed tables in `docs/RESULTS.md`.
+
 ## README slimmed down (no code changes)
 
 - `README.md` is now a short overview (about 100 lines): what MiniDL does, the two applications, headline results, quick start, links.
