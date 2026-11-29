@@ -1,5 +1,13 @@
 # Changelog
 
+## README slimmed down (no code changes)
+
+- `README.md` is now a short overview (about 100 lines): what MiniDL does, the two applications, headline results, quick start, links.
+- The complete former README tutorial and reference moved unchanged to `docs/GUIDE.md`; the architecture diagrams and explanations moved to `docs/ARCHITECTURE.md`. Nothing was deleted.
+- Detailed result tables moved to `docs/RESULTS.md`.
+- GitHub Pages landing page `docs/index.html` updated from "1.4.0 / 283 tests" to "1.5.1 / 332 tests" and now lists the camera tests.
+- The results dashboard now points to `docs/GUIDE.md` as the source for the README-derived numbers.
+
 ## Documentation update after 1.5.1 (no code changes)
 
 - README: new visual overview at the top (architecture, forward/backward training, a CNN with its real layer shapes, LSTM, Transformer, autograd, quantization and serving, handwriting pipeline, browser-to-Java camera pipeline). The full tutorial below it is kept; stale counts (171 tests, Maven version 1.2.0) were corrected and the table of contents now lists sections 17 to 23.

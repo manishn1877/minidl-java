@@ -486,7 +486,7 @@ footer{padding-top:24px;padding-bottom:44px;border-top:1px solid var(--line);tex
  <div class="panel">
   <p>The same digit CNN stored in fewer bits. Three separate recorded runs are shown because the accuracy of the unquantized model itself differs between runs; read the <em>change</em> within each column.</p>
   <div class="scroller"><table>
-   <thead><tr><th>Format</th><th class="n">Size</th><th class="n">Smaller by</th><th class="n">Results report <span class="tag t-meas">MEASURED RUN</span></th><th class="n">README §6, augmented run <span class="tag t-meas">MEASURED RUN</span></th><th class="n">Checked-in log <span class="tag t-auto">AUTOMATED TEST</span></th></tr></thead>
+   <thead><tr><th>Format</th><th class="n">Size</th><th class="n">Smaller by</th><th class="n">Results report <span class="tag t-meas">MEASURED RUN</span></th><th class="n">Guide §6, augmented run <span class="tag t-meas">MEASURED RUN</span></th><th class="n">Checked-in log <span class="tag t-auto">AUTOMATED TEST</span></th></tr></thead>
    <tbody><tr><td>float32</td><td class="n">107.7 KB</td><td class="n">1.00×</td><td class="n">99.02%</td><td class="n">99.19%</td><td class="n">98.90%</td></tr><tr><td>bfloat16</td><td class="n">56.4 KB</td><td class="n">1.91×</td><td class="n">99.02%</td><td class="n">99.19%</td><td class="n">98.91%</td></tr><tr><td>int8</td><td class="n">27.6 KB</td><td class="n">3.90×</td><td class="n">98.99%</td><td class="n">99.17%</td><td class="n">98.90%</td></tr><tr><td>int4 (group 32)</td><td class="n">17.8 KB</td><td class="n">6.05×</td><td class="n">98.83%</td><td class="n">99.10%</td><td class="n">98.92%</td></tr></tbody></table></div>
   <div class="barlist">
 <div class="barrow"><span class="barlabel">float32</span><div class="track"><div class="fill alt" style="width:100.00%"></div></div><span class="value">107.7 KB</span></div>
@@ -494,7 +494,7 @@ footer{padding-top:24px;padding-bottom:44px;border-top:1px solid var(--line);tex
 <div class="barrow"><span class="barlabel">int8</span><div class="track"><div class="fill alt" style="width:25.63%"></div></div><span class="value">27.6 KB</span></div>
 <div class="barrow"><span class="barlabel">int4 (group 32)</span><div class="track"><div class="fill alt" style="width:16.53%"></div></div><span class="value">17.8 KB</span></div>
 </div>
-  <p class="note">Quantization saves storage, it does not automatically save time. In the README's measurement the smaller formats were <b>slower</b> than the SIMD float32 path because their loops are plain Java. "Checked-in log" is <code>docs/logs/mnist-cnn-aug-8-epochs.log</code>, an automated demo output (<code>MnistDemo</code>) that anyone can regenerate.</p>
+  <p class="note">Quantization saves storage, it does not automatically save time. In the Guide's measurement the smaller formats were <b>slower</b> than the SIMD float32 path because their loops are plain Java. "Checked-in log" is <code>docs/logs/mnist-cnn-aug-8-epochs.log</code>, an automated demo output (<code>MnistDemo</code>) that anyone can regenerate.</p>
  </div>
 </section>
 
@@ -514,11 +514,11 @@ footer{padding-top:24px;padding-bottom:44px;border-top:1px solid var(--line);tex
  <div class="panel scroller"><table>
   <thead><tr><th>Experiment</th><th class="n">Result</th><th>Evidence</th></tr></thead>
   <tbody>
-   <tr><td>CIFAR-10 colour photos, 156,074-weight CNN, 8 epochs, augmentation</td><td class="n"><b>70.64%</b></td><td><span class="tag t-meas">MEASURED RUN</span> README Step 32 (random guessing: 10%)</td></tr>
-   <tr><td>Character Transformer, Tiny Shakespeare, 3,000 steps</td><td class="n"><b>2.39 bits / char</b></td><td><span class="tag t-meas">MEASURED RUN</span> README §8 (random guessing: 6.02)</td></tr>
+   <tr><td>CIFAR-10 colour photos, 156,074-weight CNN, 8 epochs, augmentation</td><td class="n"><b>70.64%</b></td><td><span class="tag t-meas">MEASURED RUN</span> Guide Step 32 (random guessing: 10%)</td></tr>
+   <tr><td>Character Transformer, Tiny Shakespeare, 3,000 steps</td><td class="n"><b>2.39 bits / char</b></td><td><span class="tag t-meas">MEASURED RUN</span> Guide §8 (random guessing: 6.02)</td></tr>
    <tr><td>ResNet on MNIST, 4 epochs, 12,000 training images</td><td class="n"><b>97.60%</b></td><td><span class="tag t-auto">AUTOMATED TEST</span> <code>docs/logs/mnist-resnet-4-epochs-12000-images.log</code></td></tr>
-   <tr><td>Autograd transformer vs hand-written transformer</td><td class="n"><b>≈ 8×10⁻⁷</b></td><td><span class="tag t-auto">AUTOMATED TEST</span> worst gradient difference relative to gradient size (README Step 31)</td></tr>
-   <tr><td>Model server, 400 parallel single-image requests (digits)</td><td class="n"><b>1.3 s, 38 batches</b></td><td><span class="tag t-meas">MEASURED RUN</span> README §19: one machine, one run, p50 31 ms, p99 134 ms. A demonstration, not a benchmark.</td></tr>
+   <tr><td>Autograd transformer vs hand-written transformer</td><td class="n"><b>≈ 8×10⁻⁷</b></td><td><span class="tag t-auto">AUTOMATED TEST</span> worst gradient difference relative to gradient size (Guide Step 31)</td></tr>
+   <tr><td>Model server, 400 parallel single-image requests (digits)</td><td class="n"><b>1.3 s, 38 batches</b></td><td><span class="tag t-meas">MEASURED RUN</span> Guide §19: one machine, one run, p50 31 ms, p99 134 ms. A demonstration, not a benchmark.</td></tr>
   </tbody></table></div>
 </section>
 
@@ -661,9 +661,9 @@ footer{padding-top:24px;padding-bottom:44px;border-top:1px solid var(--line);tex
   <thead><tr><th>Result</th><th>Source in the repository</th></tr></thead>
   <tbody>
    <tr><td>Five model accuracies, weights, training times, file sizes, loss curves, confusion matrix, PyTorch columns</td><td>The earlier results page (commits <code>e6b6608</code>, <code>5503f0a</code>, now this report). The confusion matrix reproduces 99.02% exactly (9,902 / 10,000).</td></tr>
-   <tr><td>Quantization sizes, the 99.19 / 99.17 / 99.10 column, CIFAR-10, Tiny Shakespeare, autograd 8×10⁻⁷, model-server demo</td><td><code>README.md</code> sections 6, 8, 19 and Steps 31 and 32</td></tr>
+   <tr><td>Quantization sizes, the 99.19 / 99.17 / 99.10 column, CIFAR-10, Tiny Shakespeare, autograd 8×10⁻⁷, model-server demo</td><td><code>docs/GUIDE.md</code> sections 6, 8, 19 and Steps 31 and 32</td></tr>
    <tr><td>98.90 / 98.91 / 98.90 / 98.92 column, ResNet 97.60%, layer table</td><td><code>docs/logs/mnist-cnn-aug-8-epochs.log</code>, <code>docs/logs/mnist-resnet-4-epochs-12000-images.log</code></td></tr>
-   <tr><td>72/72, 0 invented hands, 5 ms, 13 FPS, 24 ms worst, 94% air-written 7</td><td><code>CHANGELOG.md</code> 1.5.0 and 1.5.1, README section 23</td></tr>
+   <tr><td>72/72, 0 invented hands, 5 ms, 13 FPS, 24 ms worst, 94% air-written 7</td><td><code>CHANGELOG.md</code> 1.5.0 and 1.5.1, docs/GUIDE.md section 23</td></tr>
    <tr><td>332 tests</td><td>Run for this report: <code>java -Dminidl.vector=false -cp out minidl.Tests</code> (JDK 21)</td></tr>
    <tr><td>CI on Java 17 and 21</td><td>GitHub check runs of PR #7</td></tr>
   </tbody></table></div>

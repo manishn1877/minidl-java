@@ -47,6 +47,7 @@ java --add-modules jdk.incubator.vector -cp out minidl.Tests
 | `src-vector/minidl/` | Optional SIMD kernel (Java Vector API incubator module) |
 | `web/` | `index.html` (handwriting app) and `camera.html` (camera app); served by the Java server and packed into the jar |
 | `docs/` | GitHub Pages site: `index.html`, `handwriting.html`, `camera.html`, `report.html`, `img/` (diagrams), `logs/` (recorded training logs) |
+| `docs/GUIDE.md`, `docs/ARCHITECTURE.md` | The full tutorial and the architecture diagrams (README.md is only the short overview) |
 | `report.html` | Results dashboard (kept identical to `docs/report.html`) |
 | `.github/workflows/ci.yml` | CI: Java 17 and 21, `./run.sh`, `./build-jar.sh`, jar checks |
 | `*.sh` | Build, data download and web start scripts |

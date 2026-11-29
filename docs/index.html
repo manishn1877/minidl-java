@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>MiniDL 1.4.0 – Deep Learning in Pure Java</title>
+<title>MiniDL 1.5.1 – Deep Learning in Pure Java</title>
 <style>
 :root{--bg:#f6f7fb;--card:#fff;--tx:#14171f;--mu:#5b6275;--ac:#4f46e5;--ac2:#06b6d4;--ok:#16a34a;--bd:#e2e5ee;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1117;--card:#171b25;--tx:#e8eaf2;--mu:#9aa3b8;--ac:#818cf8;--ac2:#22d3ee;--ok:#4ade80;--bd:#272d3b}}
@@ -43,7 +43,7 @@ pre{margin:0;padding:12px;border-radius:10px;background:var(--bg);border:1px sol
 body[data-v="1"] .v2,body[data-v="2"] .v1{display:none}
 </style></head><body><main>
 <header>
-<h1>Mini<span>DL</span> 1.4.0</h1>
+<h1>Mini<span>DL</span> 1.5.1</h1>
 <p class="s">A deep learning library written from scratch in pure Java – tensors, backprop, CNNs, transformers, quantization – plus a handwriting recognition model built on top of it.</p>
 <div class="btns v1"><a class="p" href="https://github.com/manishn1877/minidl-java">GitHub repo</a><a href="#handwriting">Handwriting recognition model</a><a href="https://github.com/manishn1877">@manishn1877</a></div><div class="btns v2"><a class="p" href="https://github.com/manishn1877/minidl-java">GitHub repo</a><a href="#overview">← Neural network in Java (Man-JAVA)</a><a href="https://github.com/manishn1877">@manishn1877</a></div>
 
@@ -64,7 +64,7 @@ body[data-v="1"] .v2,body[data-v="2"] .v1{display:none}
 
 
 <div class="grid v2">
-<div class="card stat"><b>283/283</b><i>tests passed</i></div>
+<div class="card stat"><b>332/332</b><i>tests passed</i></div>
 <div class="card stat"><b>99.02%</b><i>MNIST digit accuracy</i></div>
 <div class="card stat"><b>93.71%</b><i>EMNIST letters A–Z</i></div>
 <div class="card stat"><b>3.9×</b><i>smaller with int8</i></div>
@@ -105,8 +105,8 @@ body[data-v="1"] .v2,body[data-v="2"] .v1{display:none}
 <tr><td>int8 (Dense + Conv)</td><td>27.6</td><td>98.99%</td><td>0.95</td></tr>
 <tr><td>int4 group 32 (Dense)</td><td>17.8</td><td>98.83%</td><td>0.89</td></tr></table></div>
 
-<h2>6. All 283 tests passed</h2>
-<p class="s" style="text-align:left;margin:0 0 8px">Output of <code>java -jar dist/minidl-1.4.0.jar tests</code>, grouped by area (representative checks shown).</p>
+<h2>6. All 332 tests passed</h2>
+<p class="s" style="text-align:left;margin:0 0 8px">Output of <code>java -jar dist/minidl-1.5.1.jar tests</code>, grouped by area (representative checks shown).</p>
 <div class="card" id="tests"></div>
 
 <h2>7. Extras in this release</h2>
@@ -117,7 +117,7 @@ body[data-v="1"] .v2,body[data-v="2"] .v1{display:none}
 <div class="card sc"><table id="cmp"></table></div>
 <div class="card sc"><svg id="cacc" viewBox="0 0 700 340" width="700" role="img" aria-label="Accuracy comparison"></svg></div>
 <div class="card sc"><svg id="ctime" viewBox="0 0 700 340" width="700" role="img" aria-label="Training time comparison"></svg></div>
-</div><footer>MiniDL 1.4.0 · by <a href="https://github.com/manishn1877" style="color:var(--ac)">manishn1877</a> · <a href="https://github.com/manishn1877/minidl-java" style="color:var(--ac)">minidl-java</a></footer>
+</div><footer>MiniDL 1.5.1 · by <a href="https://github.com/manishn1877" style="color:var(--ac)">manishn1877</a> · <a href="https://github.com/manishn1877/minidl-java" style="color:var(--ac)">minidl-java</a></footer>
 </main>
 <script>
 const NS="http://www.w3.org/2000/svg",$=id=>document.getElementById(id);
@@ -187,10 +187,11 @@ const G=[["Matrix maths","matmul, optimized = textbook, transpose, softmax stays
 ["Autograd","24 operations checked, AutoDense / AutoLayerNorm / AutoAttention equal hand-written layers, full autograd transformer"],
 ["Shape inference","CNN and transformer shape tracing with clear per-layer error messages"],
 ["Handwriting recognizer","preprocessing, character segmentation, learn-from-corrections, A–Z and a–z case rules, 36 / 52 / 62-class models"],
+["Camera finger tracking","hand geometry, JPEG-compressed drawn hands (72 of 72 finger counts), empty pictures, face and wall rejection, background learning, Kalman filter, endpoints and size limits (drawn test images, not a real webcam)"],
 ["Serving","batching, scale up/down, queue limits, HTTP API (predict, register, metrics, Prometheus), CORS safety"],
 ["Text","BPE tokenizer round-trip, CharSource, TokenSource, tied weights language model"],
 ["Data & augmentation","shift, rotation, mirror, colour-safe augmentation, memory-mapped data (1 byte per value)"]];
-$("tests").innerHTML=G.map(g=>`<details><summary>${g[0]} <span class="chip" style="margin-left:6px">pass</span></summary><p style="color:var(--mu);margin:6px 0 0">${g[1]}</p></details>`).join("")+`<p style="margin:12px 0 0"><b>Result: 283 passed, 0 failed</b></p>`;
+$("tests").innerHTML=G.map(g=>`<details><summary>${g[0]} <span class="chip" style="margin-left:6px">pass</span></summary><p style="color:var(--mu);margin:6px 0 0">${g[1]}</p></details>`).join("")+`<p style="margin:12px 0 0"><b>Result: 332 passed, 0 failed</b></p>`;
 $("extras").innerHTML=["Data augmentation: shift ≤2 px, rotation ≤10°","Digits trained in 12.9 s per epoch","Test pass over 10,000 digits in 0.57 s","int8 model 3.86× smaller, accuracy 98.99%","Static site generated to docs/ with SVG charts","Local web recognizer on localhost:8080","5 models loaded in one server"].map(t=>`<span class="chip">${t}</span>`).join("");
 const NM=["Digits 0-9","Letters A-Z","Digits+Letters","A-Z a-z","Full 62"],MA=[99.02,93.71,93.60,85.23,86.02],MT=[103,427,1176,448,957];
 let PT={};
